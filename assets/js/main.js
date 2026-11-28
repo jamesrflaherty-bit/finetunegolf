@@ -123,6 +123,18 @@
     millItems.forEach(function (el) { el.classList.add('is-milled'); });
   }
 
+  /* The service stamp lands once, just after the record it sits on has opened */
+  document.querySelectorAll('.stamp-mark').forEach(function (stamp) {
+    var host = stamp.closest('.mill');
+    var land = function () { stamp.classList.add('is-stamped'); };
+    if (calm || !host || !('MutationObserver' in window)) { land(); return; }
+    if (host.classList.contains('is-milled')) { setTimeout(land, 700); return; }
+    var watch = new MutationObserver(function () {
+      if (host.classList.contains('is-milled')) { watch.disconnect(); setTimeout(land, 700); }
+    });
+    watch.observe(host, { attributes: true, attributeFilter: ['class'] });
+  });
+
   /* Front-page swing video: loops muted, can be paused, and only appears once the file loads */
   var swing = document.querySelector('[data-swing-video]');
   if (swing) {
