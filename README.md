@@ -83,6 +83,7 @@ The site is plain files, so any web hosting with file uploads will run it. These
 
 ## Making changes
 
-- **Colors, fonts and shapes:** edit the variables at the top of `assets/css/styles.css`. The fonts (Instrument Serif and Manrope) are loaded in each page's `<head>`.
-- **Menu and footer:** each page has its own copy, so update every `.html` file when you change them.
+- **Colors, fonts and shapes:** edit the variables at the top of `assets/css/site.css`. The fonts (Source Serif 4 and Libre Franklin) are self-hosted in `assets/fonts/`.
+- **After changing any CSS or JS file:** run `node tools/assets/version.mjs`, then `node tools/assets/version.mjs --check`, so every page asks for the new file instead of a cached copy.
+- **Menu and footer:** each page has its own copy, so update every `.html` file when you change them. Build Journal pages copy theirs from `craft.html` when you run `node tools/journal/build.mjs`.
 - **Motion:** the reveal, marquee and rotating sticker respect the "reduce motion" setting on phones and computers.
