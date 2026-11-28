@@ -141,6 +141,19 @@
               <pre id="lab-preview-text" tabindex="0" aria-label="The report text that would be sent"></pre>
             </details>
           </div>
+          <div class="lab-notice est-notice" id="est-notice" hidden>
+            <h3>Your service estimate</h3>
+            <p>You can attach the estimate you just built: the services you picked and their labor at our current published prices. It is only sent if you tick the box below and send this form.</p>
+            <div class="checkbox-row">
+              <input id="est-include" type="checkbox" aria-describedby="est-notice-note">
+              <label for="est-include">Include my estimate</label>
+            </div>
+            <p class="fineprint" id="est-notice-note">Leave it unticked to send your request without the estimate.</p>
+            <details class="lab-preview">
+              <summary>Preview what will be sent</summary>
+              <pre id="est-preview-text" tabindex="0" aria-label="The estimate text that would be sent"></pre>
+            </details>
+          </div>
           <fieldset class="form-step">
             <legend><span class="step-no" aria-hidden="true">1</span>What do you need?</legend>
             <div class="form-grid">
@@ -391,6 +404,8 @@
   <a href="#booking">Book</a>
 </nav>
 
+<script src="assets/js/estimator/pricing.js" defer></script>
+<script src="assets/js/estimator/calc.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>
