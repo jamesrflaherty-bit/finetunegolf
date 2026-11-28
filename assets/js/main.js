@@ -132,6 +132,20 @@
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var userPaused = reduceMotion.matches;
 
+    // The poster waits until the video is near the screen, so it never competes with the first view
+    if (clip && clip.getAttribute('data-poster')) {
+      var setPoster = function () { clip.setAttribute('poster', clip.getAttribute('data-poster')); };
+      var watchPoster = function () {
+        if (!('IntersectionObserver' in window)) { setPoster(); return; }
+        var posterWatch = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) { setPoster(); posterWatch.disconnect(); }
+        }, { rootMargin: '400px 0px' });
+        posterWatch.observe(swing);
+      };
+      // Only after the first view's own files (fonts, hero image, styles) have arrived
+      if (document.readyState === 'complete') { watchPoster(); } else { window.addEventListener('load', watchPoster); }
+    }
+
     function playClip() {
       var attempt = clip.play();
       if (attempt && typeof attempt.catch === 'function') {
