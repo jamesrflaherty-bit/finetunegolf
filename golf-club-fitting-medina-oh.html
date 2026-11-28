@@ -16,9 +16,9 @@
   <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#eceeeb">
-  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <meta property="og:image" content="https://finetunegolf.net/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -70,7 +70,7 @@
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <ul>
         <li><a href="fitting.html">Fitting</a></li>
-        <li><a href="craft.html">Building</a></li>
+        <li><a href="craft.html">Club building</a></li>
         <li><a href="repair.html">Repair</a></li>
         <li><a href="services.html">Prices</a></li>
         <li class="has-sub">
@@ -78,7 +78,7 @@
           <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="about-menu" aria-label="Show about pages"></button>
           <ul class="sub-menu" id="about-menu">
             <li><a href="about.html">Jeff &amp; James</a></li>
-            <li><a href="craft.html">Our craft &amp; KZG</a></li>
+            <li><a href="craft.html">Club building &amp; KZG</a></li>
             <li><a href="expert-notes.html">Expert notes</a></li>
           </ul>
         </li>
@@ -92,8 +92,9 @@
 
 <main id="main">
 
-  <section class="page-hero">
-    <div class="container">
+  <section class="page-hero has-photo">
+    <div class="container page-hero-grid">
+      <div class="page-hero-copy">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li><a href="index.html">Home</a></li>
@@ -107,8 +108,19 @@
         <a class="btn btn-gold" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
         <a class="btn btn-outline-light" href="tel:+13307152282">Call or text <span class="mono">(330) 715-2282</span></a>
       </div>
+      </div>
+      <figure class="page-hero-photo" style="--pos:50% 60%"><img src="assets/img/outdoor-green.webp" srcset="assets/img/outdoor-green-500.webp 500w, assets/img/outdoor-green-640.webp 640w, assets/img/outdoor-green.webp 900w" sizes="(max-width: 900px) 92vw, 520px" width="900" height="1126" fetchpriority="low" decoding="async" alt="The outdoor fitting green at the Fine Tune Golf shop in Wadsworth"></figure>
     </div>
   </section>
+  <div class="titleblock page-titleblock" role="region" aria-label="Fitting at a glance">
+    <div class="container titleblock-grid">
+      <p class="cell"><span>Fitted by</span><b>Jeff &amp; James</b></p>
+      <p class="cell"><span>Tested on</span><b>Our outdoor green</b></p>
+      <p class="cell"><span>From Medina</span><b>15 to 20 minutes</b></p>
+      <p class="cell"><span>Appointments</span><b>One golfer at a time</b></p>
+      <a class="btn btn-gold" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
+    </div>
+  </div>
 
   <section class="section" aria-labelledby="why-title">
     <div class="container">
@@ -217,7 +229,7 @@
 <nav class="mobile-bar" aria-label="Quick actions">
   <a href="tel:+13307152282">Call</a>
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=130+Reimer+Rd%2C+Wadsworth%2C+OH+44281" target="_blank" rel="noopener">Directions</a>
-  <a href="contact.html#booking">Book now</a>
+  <a href="contact.html?service=custom-fitting#booking">Book fitting</a>
 </nav>
 
 <script src="assets/js/main.js" defer></script>

@@ -16,9 +16,9 @@
   <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#eceeeb">
-  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <script type="application/ld+json">
   {
@@ -109,7 +109,7 @@
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <ul>
         <li><a href="fitting.html">Fitting</a></li>
-        <li><a href="craft.html">Building</a></li>
+        <li><a href="craft.html">Club building</a></li>
         <li><a href="repair.html">Repair</a></li>
         <li><a href="services.html">Prices</a></li>
         <li class="has-sub">
@@ -117,7 +117,7 @@
           <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="about-menu" aria-label="Show about pages"></button>
           <ul class="sub-menu" id="about-menu">
             <li><a href="about.html">Jeff &amp; James</a></li>
-            <li><a href="craft.html">Our craft &amp; KZG</a></li>
+            <li><a href="craft.html">Club building &amp; KZG</a></li>
             <li><a href="expert-notes.html">Expert notes</a></li>
           </ul>
         </li>
@@ -131,30 +131,40 @@
 
 <main id="main">
 
-  <section class="hero-iron" aria-labelledby="hero-title">
-    <div class="container hero-iron-grid">
-      <h1 id="hero-title" class="hero-stamp"><span class="line"><span>Clubs built</span></span><span class="line"><span>around</span></span><span class="line"><span>your swing.</span></span></h1>
-      <span class="hero-head"><img src="assets/img/kzg-quad-iron.webp" width="621" height="798" fetchpriority="high" alt="A KZG Quad iron head, one of the KZG components we fit and build"></span>
-      <div class="hero-foot">
-        <p class="lead">Custom fitting, hand-built <span class="kzg-chrome">KZG</span> sets and club repair, one-on-one with Jeff and James in Wadsworth, Ohio. You hit real balls on our outdoor green.</p>
+  <section class="sheet-hero" aria-labelledby="hero-title">
+    <div class="container sheet-grid">
+      <div class="sheet-copy">
+        <h1 id="hero-title" class="sheet-statement">Your clubs, built to <em>your numbers.</em></h1>
+        <p class="lead">Custom club fitting, hand-built <span class="kzg-chrome">KZG</span> sets and club repair, one-on-one with Jeff and James in Wadsworth, Ohio. We watch real shots on our outdoor green, measure what your clubs are doing, then build to fit.</p>
         <div class="btn-row">
           <a class="btn btn-gold hero-book" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
           <a class="btn btn-outline" href="tel:+13307152282">Call or text <span class="mono">(330) 715-2282</span></a>
-          <a class="link-arrow" href="services.html#pricing">Repair prices</a>
         </div>
       </div>
-      <aside class="ticket" aria-labelledby="ticket-title">
-        <h2 id="ticket-title">Measured, not guessed</h2>
-        <dl>
-          <div><dt>Loft &amp; lie</dt><dd>Mitchell Golf Steelclub</dd></div>
-          <div><dt>Shaft frequency</dt><dd>DigiFlex 2.0</dd></div>
-          <div><dt>Ball flight</dt><dd>Our outdoor green</dd></div>
-          <div><dt>Components</dt><dd><span class="kzg-chrome">KZG</span> Authorized Fitter</dd></div>
-        </dl>
-        <a class="btn btn-gold ticket-cta" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
-      </aside>
+      <figure class="drawing">
+        <img src="assets/img/kzg-quad-iron.webp" width="621" height="798" fetchpriority="high" alt="A KZG Quad iron head, one of the KZG components we fit and build">
+        <svg class="callouts" viewBox="0 0 621 798" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <g class="c1"><polyline points="330,300 600,40 640,40"/><circle cx="330" cy="300" r="6"/></g>
+          <g class="c2"><polyline points="560,400 600,370 640,370"/><circle cx="560" cy="400" r="6"/></g>
+          <g class="shaft-break"><path class="break-line" d="M472 782 C492 770 510 796 528 784 S562 772 580 784"/><path class="break-line" d="M472 794 C492 782 510 808 528 796 S562 784 580 796"/></g><g class="c3"><polyline points="560,690 640,690"/><circle cx="560" cy="690" r="6"/></g>
+        </svg>
+        <figcaption class="callout-list">
+          <p class="spec-call t1"><b>The head</b>KZG components, chosen for your game<small>KZG Authorized Fitter</small></p>
+          <p class="spec-call t2"><b>Loft &amp; lie</b>How the sole meets the turf, set club by club<small>Mitchell Golf Steelclub</small></p>
+          <p class="spec-call t3"><b>The shaft</b>How it bends, matched through the set<small>Mitchell DigiFlex 2.0</small></p>
+        </figcaption>
+      </figure>
     </div>
   </section>
+  <div class="titleblock" role="region" aria-label="At a glance">
+    <div class="container titleblock-grid">
+      <p class="cell"><span>Fitted by</span><b>Jeff &amp; James</b></p>
+      <p class="cell"><span>Tested on</span><b>Our outdoor green</b></p>
+      <p class="cell"><span>Built in</span><b>Wadsworth, Ohio</b></p>
+      <p class="cell"><span>Appointments</span><b>One golfer at a time</b></p>
+      <a class="btn btn-gold ticket-cta" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
+    </div>
+  </div>
 
   <section class="section section-dark fit" aria-labelledby="grass-title" data-swing-video>
     <div class="container">
@@ -321,7 +331,7 @@
             <li><span class="name">Graphite reshaft<small>Spine alignment included</small></span><span class="amt">$35<small>per club</small></span></li>
             <li><span class="name">Custom iron set assembly<small>8 clubs, parallel 0.370-inch tip, frequency matched</small></span><span class="amt">$270<small>8 clubs</small></span></li>
           </ul>
-          <a class="link-arrow" href="services.html#pricing">Every service and price</a>
+          <span class="board-actions"><a class="btn btn-gold" href="tel:+13307152282">Call or text to drop off</a><a class="link-arrow" href="services.html#pricing">Every service and price</a></span>
         </div>
         <aside>
           <figure class="mill">
@@ -440,7 +450,7 @@
 <nav class="mobile-bar" aria-label="Quick actions">
   <a href="tel:+13307152282">Call</a>
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=130+Reimer+Rd%2C+Wadsworth%2C+OH+44281" target="_blank" rel="noopener">Directions</a>
-  <a href="contact.html#booking">Book now</a>
+  <a href="contact.html?service=custom-fitting#booking">Book fitting</a>
 </nav>
 
 <script src="assets/js/main.js" defer></script>

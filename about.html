@@ -16,9 +16,9 @@
   <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#eceeeb">
-  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <meta property="og:image" content="https://finetunegolf.net/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -56,7 +56,7 @@
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <ul>
         <li><a href="fitting.html">Fitting</a></li>
-        <li><a href="craft.html">Building</a></li>
+        <li><a href="craft.html">Club building</a></li>
         <li><a href="repair.html">Repair</a></li>
         <li><a href="services.html">Prices</a></li>
         <li class="has-sub">
@@ -64,7 +64,7 @@
           <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="about-menu" aria-label="Show about pages"></button>
           <ul class="sub-menu" id="about-menu">
             <li><a href="about.html">Jeff &amp; James</a></li>
-            <li><a href="craft.html">Our craft &amp; KZG</a></li>
+            <li><a href="craft.html">Club building &amp; KZG</a></li>
             <li><a href="expert-notes.html">Expert notes</a></li>
           </ul>
         </li>
@@ -78,8 +78,9 @@
 
 <main id="main">
 
-  <section class="page-hero">
-    <div class="container">
+  <section class="page-hero has-photo">
+    <div class="container page-hero-grid">
+      <div class="page-hero-copy">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li><a href="index.html">Home</a></li>
@@ -88,8 +89,19 @@
       </nav>
       <h1>A father-and-son shop built on a love of the game.</h1>
       <p class="lead">Passion for the game. Precision in the craft. A shop where you always talk to the people doing the work.</p>
+      </div>
+      <figure class="page-hero-photo" style="--pos:50% 60%"><img src="assets/img/shop-floor.webp" srcset="assets/img/shop-floor-640.webp 640w, assets/img/shop-floor-800.webp 800w, assets/img/shop-floor.webp 952w" sizes="(max-width: 900px) 92vw, 520px" width="952" height="1269" fetchpriority="low" decoding="async" alt="Inside the Fine Tune Golf shop, with KZG demo clubs on the rack"></figure>
     </div>
   </section>
+  <div class="titleblock page-titleblock" role="region" aria-label="The shop at a glance">
+    <div class="container titleblock-grid">
+      <p class="cell"><span>Fitters</span><b>Jeff Sr. &amp; James</b></p>
+      <p class="cell"><span>Building clubs</span><b>30+ years</b></p>
+      <p class="cell"><span>Training</span><b>Mitchell Golf 5-Day Master Class, 2024</b></p>
+      <p class="cell"><span>Components</span><b>KZG Authorized Fitter</b></p>
+      <a class="btn btn-gold" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
+    </div>
+  </div>
 
   <section class="section" aria-labelledby="story-title">
     <div class="container split">
@@ -107,14 +119,6 @@
         <p>James sets every loft and lie adjustment to exact specification on our Mitchell machine.</p>
         <p>Together, we run a shop focused on one thing: getting your clubs right, whether it's a full fitting or a regrip. We do it for the enjoyment of seeing golfers improve.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section section-white" aria-label="Inside the shop">
-    <div class="container">
-      <figure class="reveal" style="margin:0 auto;max-width:520px;text-align:center;">
-        <img src="assets/img/shop-floor-800.webp" srcset="assets/img/shop-floor-640.webp 640w, assets/img/shop-floor-800.webp 800w, assets/img/shop-floor.webp 952w" sizes="(max-width: 600px) 90vw, 520px" alt="Inside the Fine Tune Golf shop in Wadsworth, Ohio, with KZG fitting bags, club displays and shafts on the wall" width="952" height="1269" loading="lazy" style="width:100%;height:auto;">
-      </figure>
     </div>
   </section>
 
@@ -256,7 +260,7 @@
 <nav class="mobile-bar" aria-label="Quick actions">
   <a href="tel:+13307152282">Call</a>
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=130+Reimer+Rd%2C+Wadsworth%2C+OH+44281" target="_blank" rel="noopener">Directions</a>
-  <a href="contact.html#booking">Book now</a>
+  <a href="contact.html?service=custom-fitting#booking">Book fitting</a>
 </nav>
 
 <script src="assets/js/main.js" defer></script>
