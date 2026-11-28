@@ -1377,3 +1377,57 @@ body.lab-showing-results .lab-hero{padding-bottom:12px}
   body.est-printing #estimator{padding:0}
   body.est-printing .est-print{display:block;margin:0;white-space:pre-wrap;font:10.5pt/1.45 var(--font-body)}
 }
+
+/* ======================================================================
+   The Build Journal (build-journal.html, journal/*.html)
+   Read mode: one measure of text, ruled steps, an instrument table.
+   ====================================================================== */
+.jnl-kicker{display:block;font-size:.85rem;font-weight:700;color:var(--green-700);margin:0 0 14px}
+.jnl-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.jnl-measure{max-width:62ch}
+.jnl-measure p+p{margin-top:18px;color:var(--ink-2)}
+.jnl-steps{list-style:none;margin-top:40px;border-top:2px solid var(--green-900)}
+.jnl-steps li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,15rem);gap:clamp(16px,3vw,40px);padding:26px 0;border-bottom:var(--rule);align-items:baseline}
+.jnl-n{font:400 2rem/1 var(--font-stamp);color:var(--green-900);font-variant-numeric:tabular-nums lining-nums}
+.jnl-steps p{color:var(--ink-2);max-width:62ch;margin-top:8px}
+.jnl-steps .jnl-tool{margin:0;font-size:.88rem;color:var(--green-700);padding-left:14px;border-left:1px solid var(--green-800)}
+.jnl-sheet table th[scope=row]{font:400 1.08rem/1.3 var(--font-stamp);color:var(--ink);min-width:11rem}
+.jnl-sheet td,.jnl-sheet th{padding:14px 16px;vertical-align:top}
+.jnl-record{margin:48px 0 0}
+.jnl-record img{width:100%;height:auto;border:1px solid var(--hair);border-radius:var(--radius)}
+.jnl-record figcaption{margin-top:12px;font-size:.9rem;color:var(--steel-700)}
+.jnl-related-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(40px,6vw,96px);align-items:start}
+.jnl-links{list-style:none;margin-top:28px;border-top:2px solid var(--green-900)}
+.jnl-links a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:baseline;padding:18px 0;border-bottom:var(--rule);color:var(--ink);text-decoration:none}
+.jnl-links b{font:400 1.2rem/1.25 var(--font-stamp);color:var(--green-900)}
+.jnl-links span{color:var(--ink-2);font-size:.95rem}
+.jnl-links a:hover b{text-decoration:underline;text-underline-offset:4px}
+.jnl-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;color:var(--ink);text-decoration:none;border-top:2px solid var(--green-900);padding-top:clamp(28px,4vw,48px)}
+.jnl-feature .mill{display:block;aspect-ratio:4/3}
+.jnl-feature .mill img{height:100%;object-fit:cover}
+.jnl-feature h2{margin-bottom:16px}
+.jnl-feature-sum{display:block;color:var(--ink-2);font-size:1.12rem;line-height:1.5;max-width:44ch}
+.jnl-feature:hover .link-arrow{background-size:100% 1.5px}
+.jnl-note{margin-top:clamp(32px,4vw,48px);padding-top:18px;border-top:var(--rule);color:var(--steel-700);max-width:62ch}
+.jnl-rows{list-style:none;margin-top:28px;border-top:2px solid var(--green-900)}
+.jnl-rows a{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:var(--rule);color:var(--ink);text-decoration:none}
+.jnl-rows small{display:block;color:var(--green-700);font-weight:700}
+.jnl-rows b{display:block;font:400 1.4rem/1.2 var(--font-stamp);margin:4px 0 6px}
+@media (max-width:900px){
+  .jnl-intro-grid,.jnl-related-grid,.jnl-feature{grid-template-columns:minmax(0,1fr)}
+  .jnl-steps li{grid-template-columns:48px minmax(0,1fr)}
+  .jnl-steps .jnl-tool{grid-column:2}
+  .jnl-n{font-size:1.5rem}
+}
+@media (max-width:640px){
+  .jnl-links a{grid-template-columns:minmax(0,1fr);gap:4px}
+  .jnl-rows a{grid-template-columns:96px minmax(0,1fr);gap:16px}
+}
+@media (max-width:640px){
+  .jnl-sheet .table-wrap{border:0;padding:0;background:none}
+  .jnl-sheet thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .jnl-sheet table,.jnl-sheet tbody,.jnl-sheet tr,.jnl-sheet th,.jnl-sheet td{display:block}
+  .jnl-sheet tr{border-top:2px solid var(--green-900);padding:14px 0 18px}
+  .jnl-sheet td,.jnl-sheet th[scope=row]{padding:4px 0;border:0;min-width:0}
+  .jnl-sheet td::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--ink-3)}
+}
