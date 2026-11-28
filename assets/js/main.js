@@ -377,6 +377,30 @@
     });
   }
 
+  /* Performance Lab hand-off: shown only after "Request a fitting" in the Lab (?lab=1) when the report is
+     waiting in sessionStorage. Nothing from the Lab is sent unless the visitor ticks the (unchecked) box. */
+  var labNotice = document.getElementById('lab-notice');
+  var labInclude = document.getElementById('lab-include');
+  var labText = '';
+  if (labNotice && labInclude && params.get('lab') === '1') {
+    try {
+      var labStored = JSON.parse(window.sessionStorage.getItem('ftg-lab-report') || 'null');
+      if (labStored && typeof labStored.customer === 'string' && typeof labStored.fitter === 'string') {
+        labText = labStored.customer + '\n\n' + labStored.fitter;
+      }
+    } catch (e) {
+      labText = '';
+    }
+    if (labText) {
+      labInclude.checked = false;
+      document.getElementById('lab-preview-text').textContent = labText;
+      labNotice.hidden = false;
+    }
+  }
+  function labReportToSend() {
+    return labText && labInclude && labInclude.checked ? labText : '';
+  }
+
   function checkField(input) {
     if (input.type === 'checkbox') {
       return input.checked ? '' : 'Please tick this box so we can reply to you.';
@@ -452,7 +476,11 @@
       '',
       'Details:',
       data.goals || 'not given'
-    ].join('\n');
+    ];
+    if (data.labReport) {
+      body.push('', 'Performance Lab report:', data.labReport);
+    }
+    body = body.join('\n');
 
     return 'mailto:' + CONFIG.contactEmail +
       '?subject=' + encodeURIComponent(subject) +
@@ -493,6 +521,7 @@
     data.serviceLabel = select && select.selectedIndex >= 0
       ? select.options[select.selectedIndex].text
       : data.service;
+    data.labReport = labReportToSend();
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
@@ -509,6 +538,9 @@
         'Preferred days or times': data.preferred || 'not given',
         'Details': data.goals || 'not given'
       };
+      if (data.labReport) {
+        payload['Performance Lab'] = data.labReport;
+      }
 
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
