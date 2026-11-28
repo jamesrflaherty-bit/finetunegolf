@@ -16,9 +16,9 @@
   <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#121614">
-  <link rel="preload" href="assets/fonts/plus-jakarta-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <meta name="theme-color" content="#eceeeb">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
   <meta property="og:image" content="https://finetunegolf.net/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -43,51 +43,34 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 
 
-<div class="topbar">
-  <div class="container topbar-inner">
-    <div class="topbar-items">
-      <a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a>
-      <span>130 Reimer Rd, Wadsworth, OH</span>
-    </div>
-    <span class="status-pill">Open Fri&ndash;Mon, 11 AM&ndash;4:30 PM &middot; call or text</span>
-  </div>
-</div>
-
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="index.html" aria-label="Fine Tune Golf home">
-      <img src="assets/img/logo-mark.webp" srcset="assets/img/logo-mark@2x.webp 2x" width="46" height="46" alt="">
-      <span class="brand-text">
-        <span class="brand-name">Fine Tune</span>
-        <span class="brand-sub">Golf &middot; Fitting &amp; Repair</span>
-      </span>
+      <img src="assets/img/logo-mark.webp" srcset="assets/img/logo-mark@2x.webp 2x" width="42" height="42" alt="">
+      <span class="brand-text"><span class="brand-name">Fine Tune Golf</span><span class="brand-sub">Wadsworth, Ohio</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li class="has-sub">
-          <a href="services.html">Services</a>
-          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Show service pages"></button>
-          <ul class="sub-menu" id="services-menu">
-            <li><a href="fitting.html">Custom Club Fitting</a></li>
-            <li><a href="repair.html">Club Repair</a></li>
-          </ul>
-        </li>
+        <li><a href="fitting.html">Fitting</a></li>
+        <li><a href="craft.html">Building</a></li>
+        <li><a href="repair.html">Repair</a></li>
+        <li><a href="services.html">Prices</a></li>
         <li class="has-sub">
           <a href="about.html" aria-current="page">About</a>
           <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="about-menu" aria-label="Show about pages"></button>
           <ul class="sub-menu" id="about-menu">
-            <li><a href="about.html">Our Story</a></li>
-            <li><a href="craft.html">Our Craft &amp; KZG</a></li>
-            <li><a href="expert-notes.html">Expert Notes</a></li>
+            <li><a href="about.html">Jeff &amp; James</a></li>
+            <li><a href="craft.html">Our craft &amp; KZG</a></li>
+            <li><a href="expert-notes.html">Expert notes</a></li>
           </ul>
         </li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <a class="btn btn-gold btn-sm nav-cta" href="contact.html?service=custom-fitting#booking">Book an appointment</a>
+      <a class="nav-phone" href="tel:+13307152282">(330) 715-2282</a>
+      <a class="btn btn-gold nav-cta" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
     </nav>
   </div>
 </header>
@@ -102,7 +85,6 @@
           <li aria-current="page">About</li>
         </ol>
       </nav>
-      <p class="eyebrow">About Fine Tune Golf</p>
       <h1>A father-and-son shop built on a love of the game.</h1>
       <p class="lead">Passion for the game. Precision in the craft. A shop where you always talk to the people doing the work.</p>
     </div>
@@ -111,7 +93,6 @@
   <section class="section" aria-labelledby="story-title">
     <div class="container split">
       <figure class="photo-team photo-team-img">
-        <p class="photo-caption">Jeff Jr., Jeff Sr. &amp; James</p>
         <img src="assets/img/team.webp" srcset="assets/img/team-800.webp 800w, assets/img/team.webp 1600w" sizes="(max-width: 960px) 100vw, 50vw" alt="Jeff Jr., Jeff Sr. and James on a golf course, Fine Tune Golf" width="1800" height="1200" fetchpriority="high">
         <a class="photo-ig" href="https://www.instagram.com/cbearstunts?utm_source=ig_web_button_share_sheet&amp;mdxt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">@cbearstunts</a>
         <a class="photo-ig photo-ig-james" href="https://www.instagram.com/j.flaherty.25/" target="_blank" rel="noopener">@j.flaherty.25</a>
@@ -119,7 +100,6 @@
       </figure>
 
       <div>
-        <p class="eyebrow">Our story</p>
         <h2 id="story-title">Why Fine Tune Golf exists</h2>
         <p class="lead">Fine Tune Golf started from a simple belief: every golfer deserves equipment that actually fits.</p>
         <p>Jeff Flaherty has been passionate about golf for more than 30 years. That passion became a mission to make sure every golfer in the Wadsworth area has clubs that fit their swing, not just whatever is off the rack.</p>
@@ -133,7 +113,6 @@
     <div class="container">
       <figure class="reveal" style="margin:0 auto;max-width:520px;text-align:center;">
         <img src="assets/img/shop-floor-800.webp" srcset="assets/img/shop-floor-640.webp 640w, assets/img/shop-floor-800.webp 800w, assets/img/shop-floor.webp 952w" sizes="(max-width: 600px) 90vw, 520px" alt="Inside the Fine Tune Golf shop in Wadsworth, Ohio, with KZG fitting bags, club displays and shafts on the wall" width="952" height="1269" loading="lazy" style="width:100%;height:auto;">
-        <figcaption style="margin-top:12px;color:var(--ink-2);">Our shop floor in Wadsworth, Ohio.</figcaption>
       </figure>
     </div>
   </section>
@@ -141,28 +120,24 @@
   <section class="section section-alt" aria-labelledby="team-title">
     <div class="container">
       <div class="section-head center reveal">
-        <p class="eyebrow">The people behind the work</p>
         <h2 id="team-title">Jeff Sr. &amp; James</h2>
       </div>
 
       <div class="grid grid-2">
-        <article class="bio reveal"><figure class="bio-video"><video src="assets/video/jeff-intro.mp4" poster="assets/video/jeff-intro.webp" width="640" height="1138" controls playsinline preload="metadata" aria-label="Video of Jeff's golf swing"></video>
-          </figure>
-          <p class="tag">Fitting &amp; club building</p>
+        <article class="bio reveal">
+          <figure class="bio-video"><button class="bio-play" type="button" data-lightbox="jeff-video"><img src="assets/video/jeff-intro.webp" width="640" height="1138" loading="lazy" decoding="async" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg>Watch Jeff's swing</span></button></figure>
           <h3>Jeff Sr.</h3>
-          <p class="role">Club builder for more than 30 years</p>
+          <p class="role">Fitting and club building, more than 30 years</p>
           <p>Jeff takes the time to understand what each golfer wants, then fits clubs to their swing rather than against it.</p>
           <p class="social"><a href="https://www.instagram.com/finetunegolf/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener">Instagram: @finetunegolf</a></p>
         </article>
 
         <article class="bio reveal">
-          <figure class="bio-video">
-            <video src="assets/video/james-swing.mp4" poster="assets/video/james-swing.webp" width="720" height="1044" controls playsinline preload="metadata" aria-label="Video of James's golf swing"></video>
-          </figure>
-          <p class="tag">Masterclass graduate, 2024</p>
+          <figure class="bio-video"><button class="bio-play" type="button" data-lightbox="james-video"><img src="assets/video/james-swing.webp" width="720" height="1044" loading="lazy" decoding="async" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg>Watch James's swing</span></button></figure>
           <h3>James</h3>
-          <p class="role">Loft, lie and precision measurement</p>
+          <p class="role">Loft, lie and measurement. Mitchell Golf 5-Day Master Class, 2024</p>
           <p>James brings a precise, measurement-first approach to every fitting, build and repair.</p>
+          <figure class="cert-photo"><img src="assets/img/mitchell-certificate-600.webp" srcset="assets/img/mitchell-certificate-600.webp 600w, assets/img/mitchell-certificate.webp 1200w" sizes="(max-width: 900px) 80vw, 340px" width="1200" height="926" loading="lazy" decoding="async" alt="James Flaherty's Mitchell Golf certificate of completion for the 5-Day Master Class, March 2024"></figure>
           <p class="social"><a href="https://www.instagram.com/j.flaherty.25/" target="_blank" rel="noopener">Instagram: j.flaherty.25</a></p>
         </article>
       </div>
@@ -172,11 +147,10 @@
   <section class="section" aria-labelledby="values-title">
     <div class="container">
       <div class="section-head center reveal">
-        <p class="eyebrow">How we work</p>
         <h2 id="values-title">Three things we hold ourselves to</h2>
       </div>
 
-      <div class="grid grid-2">
+      <div class="grid grid-3">
         <article class="card reveal">
           <h3>Straightforward advice</h3>
           <p>We'll recommend what actually helps your game, even if your current clubs already fit you well.</p>
@@ -196,14 +170,12 @@
   <section class="section section-alt" aria-labelledby="independent-title">
     <div class="container split">
       <div class="reveal">
-        <p class="eyebrow">Independent and unbiased</p>
         <h2 id="independent-title">Our only goal is the right equipment for your swing.</h2>
         <p>We're not tied to a single brand. We recommend whatever suits your swing, sometimes the clubs you already have.</p>
         <a class="btn btn-green" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
       </div>
 
-      <div class="panel-dark reveal">
-        <p class="eyebrow">Our measuring equipment</p>
+      <div class="ruled-panel reveal">
         <ul class="checklist" style="margin-top: 16px;">
           <li><span class="check" aria-hidden="true"></span><span><strong>Mitchell Golf DigiFlex 2.0 Frequency Meter:</strong> measures a shaft's real stiffness, not just its label.</span></li>
           <li><span class="check" aria-hidden="true"></span><span><strong>Mitchell Golf Steelclub Signature Angle Machine:</strong> sets loft and lie on each club.</span></li>
@@ -215,7 +187,6 @@
 
   <section class="cta-band" aria-labelledby="cta-title">
     <div class="container">
-      <p class="eyebrow">Come see the shop</p>
       <h2 id="cta-title">Call or text to arrange a visit.</h2>
       <p>We love talking golf. Call or text and we'll work around your schedule.</p>
       <div class="btn-row reveal">
@@ -227,38 +198,52 @@
 
 </main>
 
+<dialog class="lightbox" id="jeff-video" aria-label="Video of Jeff's golf swing">
+  <button class="lightbox-close" type="button" aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <video controls playsinline preload="none" data-poster="assets/video/jeff-intro.webp" width="640" height="1138" data-src="assets/video/jeff-intro.mp4" aria-label="Video of Jeff's golf swing"></video>
+</dialog>
+<dialog class="lightbox" id="james-video" aria-label="Video of James's golf swing">
+  <button class="lightbox-close" type="button" aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <video controls playsinline preload="none" data-poster="assets/video/james-swing.webp" width="720" height="1044" data-src="assets/video/james-swing.mp4" aria-label="Video of James's golf swing"></video>
+</dialog>
+
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <h2>Explore</h2>
-      <ul>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="fitting.html">Custom Club Fitting</a></li>
-        <li><a href="repair.html">Club Repair</a></li>
-        <li><a href="craft.html">Our Craft</a></li>
-        <li><a href="about.html">About Jeff &amp; James</a></li>
-        <li><a href="expert-notes.html">Expert Notes</a></li>
-        <li><a href="golf-club-fitting-akron-oh.html">Fitting near Akron</a></li>
-        <li><a href="golf-club-fitting-medina-oh.html">Fitting near Medina</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Visit &amp; Contact</h2>
-      <ul>
-        <li><address>Fine Tune Golf<br>130 Reimer Rd<br>Wadsworth, OH 44281<br><a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a></address></li>
-        <li>Serving Wadsworth, Medina County, Akron and Northeast Ohio. Open Fri&ndash;Mon, 11 AM&ndash;4:30 PM.</li>
-        <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=130+Reimer+Rd%2C+Wadsworth%2C+OH+44281" target="_blank" rel="noopener">Get directions</a></li>
-        <li><a href="https://maps.app.goo.gl/mqLa4XzYkEKV1N688" target="_blank" rel="noopener">See us on Google</a></li>
-        <li><a href="FineTuneGolf.vcf" download="FineTuneGolf.vcf" type="text/vcard">Save Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Appointments</h2>
-      <ul>
-        <li>Services by appointment</li>
-        <li>Flexible club drop-off, arranged by phone</li>
-        <li>Call or text to schedule a time</li>
-      </ul>
+  <div class="container">
+    <p class="footer-word" aria-hidden="true">Fine Tune</p>
+    <div class="footer-grid">
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="fitting.html">Custom club fitting</a></li>
+          <li><a href="craft.html">Club building &amp; KZG</a></li>
+          <li><a href="repair.html">Club repair</a></li>
+          <li><a href="services.html">Services &amp; prices</a></li>
+          <li><a href="about.html">About Jeff &amp; James</a></li>
+          <li><a href="expert-notes.html">Expert notes</a></li>
+          <li><a href="golf-club-fitting-akron-oh.html">Fitting near Akron</a></li>
+          <li><a href="golf-club-fitting-medina-oh.html">Fitting near Medina</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <ul>
+          <li><address>130 Reimer Rd<br>Wadsworth, OH 44281</address></li>
+          <li><a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a>, call or text</li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=130+Reimer+Rd%2C+Wadsworth%2C+OH+44281" target="_blank" rel="noopener">Get directions</a></li>
+          <li><a href="https://maps.app.goo.gl/mqLa4XzYkEKV1N688" target="_blank" rel="noopener">See us on Google</a></li>
+          <li><a href="https://www.instagram.com/finetunegolf/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="FineTuneGolf.vcf" download="FineTuneGolf.vcf" type="text/vcard">Save contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <ul>
+          <li>Friday to Monday, 11 AM to 4:30 PM</li>
+          <li>Closed Tuesday to Thursday</li>
+          <li>Fittings by appointment</li>
+          <li>Drop-offs arranged by phone</li>
+        </ul>
+      </div>
     </div>
   </div>
   <div class="container footer-bottom">

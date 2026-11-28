@@ -16,9 +16,9 @@
   <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#121614">
-  <link rel="preload" href="assets/fonts/plus-jakarta-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <meta name="theme-color" content="#eceeeb">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
   <meta property="og:image" content="https://finetunegolf.net/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -85,51 +85,34 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 
 
-<div class="topbar">
-  <div class="container topbar-inner">
-    <div class="topbar-items">
-      <a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a>
-      <span>130 Reimer Rd, Wadsworth, OH</span>
-    </div>
-    <span class="status-pill">Open Fri&ndash;Mon, 11 AM&ndash;4:30 PM &middot; call or text</span>
-  </div>
-</div>
-
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="index.html" aria-label="Fine Tune Golf home">
-      <img src="assets/img/logo-mark.webp" srcset="assets/img/logo-mark@2x.webp 2x" width="46" height="46" alt="">
-      <span class="brand-text">
-        <span class="brand-name">Fine Tune</span>
-        <span class="brand-sub">Golf &middot; Fitting &amp; Repair</span>
-      </span>
+      <img src="assets/img/logo-mark.webp" srcset="assets/img/logo-mark@2x.webp 2x" width="42" height="42" alt="">
+      <span class="brand-text"><span class="brand-name">Fine Tune Golf</span><span class="brand-sub">Wadsworth, Ohio</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li class="has-sub">
-          <a href="services.html" aria-current="true">Services</a>
-          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Show service pages"></button>
-          <ul class="sub-menu" id="services-menu">
-            <li><a href="fitting.html">Custom Club Fitting</a></li>
-            <li><a href="repair.html" aria-current="page">Club Repair</a></li>
-          </ul>
-        </li>
+        <li><a href="fitting.html">Fitting</a></li>
+        <li><a href="craft.html">Building</a></li>
+        <li><a href="repair.html" aria-current="page">Repair</a></li>
+        <li><a href="services.html">Prices</a></li>
         <li class="has-sub">
           <a href="about.html">About</a>
           <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="about-menu" aria-label="Show about pages"></button>
           <ul class="sub-menu" id="about-menu">
-            <li><a href="about.html">Our Story</a></li>
-            <li><a href="craft.html">Our Craft &amp; KZG</a></li>
-            <li><a href="expert-notes.html">Expert Notes</a></li>
+            <li><a href="about.html">Jeff &amp; James</a></li>
+            <li><a href="craft.html">Our craft &amp; KZG</a></li>
+            <li><a href="expert-notes.html">Expert notes</a></li>
           </ul>
         </li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <a class="btn btn-gold btn-sm nav-cta" href="contact.html?service=club-repair#booking">Request a Repair</a>
+      <a class="nav-phone" href="tel:+13307152282">(330) 715-2282</a>
+      <a class="btn btn-gold nav-cta" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
     </nav>
   </div>
 </header>
@@ -145,8 +128,7 @@
           <li aria-current="page">Club Repair</li>
         </ol>
       </nav>
-      <p class="eyebrow">Club repair &amp; adjustment</p>
-      <h1>Golf club repair and regripping, <em>done right</em>.</h1>
+      <h1>Golf club repair and regripping, done right.</h1>
       <p class="lead">From a snapped shaft to a worn grip, we handle all aspects of club maintenance. We'll tell you what your clubs need, and what they don't.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="contact.html?service=club-repair#booking">Request a repair</a>
@@ -155,102 +137,53 @@
     </div>
   </section>
 
-  <section class="section" aria-label="Drop-off information">
+  <section class="section section-white" id="how" aria-labelledby="how-title">
     <div class="container">
-      <div class="panel-dark reveal" style="text-align: center;">
-        <p class="eyebrow">Dropping off clubs?</p>
-        <h2 style="max-width: 24ch; margin-inline: auto;">Club drop-offs are arranged by phone.</h2>
-        <p style="max-width: 60ch; margin: 0 auto;">Call or text <span class="mono">(330) 715-2282</span> to choose a drop-off time that suits you. We offer flexible drop-off arrangements, even outside traditional hours, once they're coordinated with us.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="services" aria-labelledby="services-title">
-    <div class="container">
-      <div class="section-head center reveal">
-        <p class="eyebrow">Repair services</p>
-        <h2 id="services-title">What golf club repairs does Fine Tune Golf do?</h2>
-        <p>We reshaft, regrip and adjust irons, woods and hybrids, on single clubs or complete sets. Each job is measured, checked and explained.</p>
-      </div>
-
-      <div class="grid grid-3">
-        <article class="card reveal">
-          <h3>Reshafting</h3>
-          <p>Iron, wood or hybrid. We source and install shafts based on your swing, your preferences and your budget.</p>
-          <a class="link-arrow" href="contact.html?service=reshaft#booking">Request a reshaft</a>
-        </article>
-        <article class="card reveal">
-          <h3>Regripping</h3>
-          <p>A variety of grip styles and sizes, professionally installed to suit your hands and your preferences. Not sure if yours are due? See <a href="expert-notes.html#regrip">how often to regrip</a>.</p>
-          <a class="link-arrow" href="contact.html?service=regrip#booking">Request a regrip</a>
-        </article>
-        <article class="card reveal">
-          <h3>Shaft frequency analysis</h3>
-          <p>We check shaft frequency with <a href="craft.html">our DigiFlex 2.0 meter</a> to evaluate flex and consistency, a useful baseline when comparing shafts or checking a set.</p>
-          <a class="link-arrow" href="contact.html?service=frequency-inspection#booking">Book a frequency check</a>
-        </article>
-        <article class="card reveal">
-          <h3>Loft &amp; lie adjustment</h3>
-          <p>Measured and adjusted in-house on our Steelclub Signature Angle Machine, on single clubs or complete iron sets.</p>
-          <a class="link-arrow" href="contact.html?service=loft-lie#booking">Request an adjustment</a>
-        </article>
-        <article class="card reveal">
-          <h3>Cleaning &amp; inspection</h3>
-          <p>Every club is cleaned and inspected for wear, damage or anything else that may need attention.</p>
-          <a class="link-arrow" href="contact.html?service=club-repair#booking">Ask about a repair</a>
-        </article>
-        <article class="card reveal">
-          <h3>Component repairs</h3>
-          <p>Loose heads, ferrule work, grip replacement and other component-related repairs.</p>
-          <a class="link-arrow" href="contact.html?service=club-repair#booking">Ask about a repair</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="loft-title">
-    <div class="container split">
-      <div class="reveal">
-        <p class="eyebrow">Loft &amp; lie</p>
-        <h2 id="loft-title">When should I have my golf club loft and lie checked?</h2>
-        <p>Check <a href="expert-notes.html#loft-lie">loft and lie</a> when you buy used clubs, after a repair or hard bend, or whenever shots miss in one direction. They control launch, direction and how the sole meets the turf, and a few degrees can change how a set gaps.</p>
-        <p>We measure each club against its intended specification, adjust it, and check the result, on single clubs or complete iron sets.</p>
-      </div>
-      <div class="panel-dark reveal">
-        <p class="eyebrow">What a check gives you</p>
-        <ul class="checklist" style="margin-top: 16px;">
-          <li><span class="check" aria-hidden="true"></span><span>Each club checked individually</span></li>
-          <li><span class="check" aria-hidden="true"></span><span>Consistent gapping across an iron set</span></li>
-          <li><span class="check" aria-hidden="true"></span><span>Adjustments verified, not estimated</span></li>
-          <li><span class="check" aria-hidden="true"></span><span>Straightforward advice on what's worth changing</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" aria-labelledby="how-title">
-    <div class="container">
-      <div class="section-head center reveal">
-        <p class="eyebrow">How a repair works</p>
+      <div class="section-head">
         <h2 id="how-title">Three steps, no surprises</h2>
+        <p>Drop-offs are arranged by phone, even outside our regular hours. Most regrips and loft and lie sets are usually ready within 48 hours.</p>
       </div>
+      <ol class="bench-steps strip graduated repair-steps">
+        <li><div><h3>Call to arrange</h3><p>Call or text <a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a> to pick a drop-off time that suits you.</p></div></li>
+        <li><div><h3>We assess</h3><p>We inspect the clubs, measure what matters and check shaft frequency wherever it's relevant to the repair.</p></div></li>
+        <li><div><h3>We explain, then we work</h3><p>You know what the work involves before the clubs go back in your bag.</p></div></li>
+      </ol>
+    </div>
+  </section>
 
-      <div class="grid grid-3">
-        <div class="card reveal">
-          <span class="step-num" aria-hidden="true">01</span>
-          <h3>Call to arrange</h3>
-          <p>Call or text to arrange a convenient drop-off time, even outside traditional hours.</p>
-        </div>
-        <div class="card reveal">
-          <span class="step-num" aria-hidden="true">02</span>
-          <h3>We assess</h3>
-          <p>We inspect the clubs, measure what matters and check shaft frequency wherever it's relevant to the repair.</p>
-        </div>
-        <div class="card reveal">
-          <span class="step-num" aria-hidden="true">03</span>
-          <h3>We explain, then we work</h3>
-          <p>We'll walk you through what the work involves, so you know what you're getting before the clubs go back in your bag.</p>
-        </div>
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="services-title">What golf club repairs does Fine Tune Golf do?</h2>
+        <p>We reshaft, regrip and adjust irons, woods and hybrids, on single clubs or complete sets. Each job is measured, checked and explained. Prices are labor; parts are extra.</p>
+      </div>
+      <ul class="repair-list">
+        <li><div><h3>Reshafting</h3><p>Iron, wood or hybrid. We source and install shafts based on your swing, your preferences and your budget.</p><a class="link-arrow" href="contact.html?service=reshaft#booking">Request a reshaft</a></div><span class="amt">$30<small>steel, per club</small></span></li>
+        <li><div><h3>Regripping</h3><p>A variety of grip styles and sizes, installed to suit your hands. Not sure if yours are due? See <a href="expert-notes.html#regrip">how often to regrip</a>.</p><a class="link-arrow" href="contact.html?service=regrip#booking">Request a regrip</a></div><span class="amt">$5<small>per club + grip</small></span></li>
+        <li><div><h3>Loft &amp; lie adjustment</h3><p>Measured and adjusted in-house on our Steelclub Signature Angle Machine, on single clubs or complete iron sets.</p><a class="link-arrow" href="contact.html?service=loft-lie#booking">Request an adjustment</a></div><span class="amt">$7<small>per club</small></span></li>
+        <li><div><h3>Shaft frequency analysis</h3><p>We check shaft frequency with <a href="craft.html">our DigiFlex 2.0 meter</a> to evaluate flex and consistency, a useful baseline when comparing shafts or checking a set.</p><a class="link-arrow" href="contact.html?service=frequency-inspection#booking">Book a frequency check</a></div><span class="amt amt-text">Ask</span></li>
+        <li><div><h3>Cleaning &amp; inspection</h3><p>Every club is cleaned and inspected for wear, damage or anything else that may need attention.</p><a class="link-arrow" href="contact.html?service=club-repair#booking">Ask about a repair</a></div><span class="amt amt-text">Ask</span></li>
+        <li><div><h3>Component repairs</h3><p>Loose heads, ferrule work, grip replacement and other component-related repairs.</p><a class="link-arrow" href="contact.html?service=club-repair#booking">Ask about a repair</a></div><span class="amt amt-text">Quote</span></li>
+      </ul>
+      <a class="link-arrow" href="services.html#pricing">Every price on the price board</a>
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="loft-title">
+    <div class="container loft-feature">
+      <figure class="mill">
+        <img src="assets/img/steelclub.webp" srcset="assets/img/steelclub-600.webp 600w, assets/img/steelclub.webp 1200w" sizes="(max-width: 900px) 92vw, 480px" width="1200" height="1600" loading="lazy" decoding="async" alt="The Mitchell Golf Steelclub loft and lie machine in the Fine Tune Golf workshop">
+      </figure>
+      <div>
+        <h2 id="loft-title">When should I have my golf club loft and lie checked?</h2>
+        <p class="lead">When you buy used clubs, after a repair or hard bend, or whenever shots miss in one direction.</p>
+        <p>Check <a href="expert-notes.html#loft-lie">loft and lie</a> because they control launch, direction and how the sole meets the turf, and a few degrees can change how a set gaps. We measure each club against its intended specification, adjust it, and check the result.</p>
+        <ul class="cred-rows tight">
+          <li><b>Each club</b><span>Checked individually, not by sampling the set.</span></li>
+          <li><b>Gapping</b><span>Kept consistent from one iron to the next.</span></li>
+          <li><b>Verified</b><span>Adjustments measured again, not estimated.</span></li>
+          <li><b>Honest</b><span>Straightforward advice on what's worth changing.</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -258,7 +191,6 @@
   <section class="section section-tint" aria-labelledby="areas-title">
     <div class="container">
       <div class="section-head center reveal">
-        <p class="eyebrow">Areas we serve</p>
         <h2 id="areas-title">Where can I find golf club repair near Wadsworth, Medina, Akron and Wooster?</h2>
         <p>We're based at 130 Reimer Rd in Wadsworth, Ohio, and welcome golfers from Medina County, Akron, Wooster, Canton, Cleveland and across Northeast Ohio. Not sure if we're close enough? Call or text <span class="mono">(330) 715-2282</span> and we'll let you know.</p>
       </div>
@@ -268,7 +200,6 @@
   <section class="section" aria-labelledby="faq-title">
     <div class="container">
       <div class="section-head center reveal">
-        <p class="eyebrow">Repair FAQ</p>
         <h2 id="faq-title">Questions we hear most</h2>
       </div>
 
@@ -303,52 +234,54 @@
 
   <section class="cta-band" aria-labelledby="cta-title">
     <div class="container">
-      <p class="eyebrow">Clubs that need attention?</p>
       <h2 id="cta-title">Call to arrange your drop-off.</h2>
       <p>Tell us what's wrong and we'll tell you what it takes to fix it.</p>
       <div class="btn-row reveal">
         <a class="btn btn-gold" href="contact.html?service=club-repair#booking">Request a repair</a>
         <a class="btn btn-outline-light" href="tel:+13307152282">Call or text <span class="mono">(330) 715-2282</span></a>
       </div>
-      <p class="callout">Text <a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a> to arrange a flexible drop-off—most regrips and loft/lie sets are ready same-day or within 24 hours.</p>
-      <p class="callout callout-soft">Not sure if your specs have drifted? Book a quick appointment for a complimentary single-club spot check on our Mitchell machine.</p>
     </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <h2>Explore</h2>
-      <ul>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="fitting.html">Custom Club Fitting</a></li>
-        <li><a href="repair.html">Club Repair</a></li>
-        <li><a href="craft.html">Our Craft</a></li>
-        <li><a href="about.html">About Jeff &amp; James</a></li>
-        <li><a href="expert-notes.html">Expert Notes</a></li>
-        <li><a href="golf-club-fitting-akron-oh.html">Fitting near Akron</a></li>
-        <li><a href="golf-club-fitting-medina-oh.html">Fitting near Medina</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Visit &amp; Contact</h2>
-      <ul>
-        <li><address>Fine Tune Golf<br>130 Reimer Rd<br>Wadsworth, OH 44281<br><a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a></address></li>
-        <li>Serving Wadsworth, Medina County, Akron and Northeast Ohio. Open Fri&ndash;Mon, 11 AM&ndash;4:30 PM.</li>
-        <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=130+Reimer+Rd%2C+Wadsworth%2C+OH+44281" target="_blank" rel="noopener">Get directions</a></li>
-        <li><a href="https://maps.app.goo.gl/mqLa4XzYkEKV1N688" target="_blank" rel="noopener">See us on Google</a></li>
-        <li><a href="FineTuneGolf.vcf" download="FineTuneGolf.vcf" type="text/vcard">Save Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Appointments</h2>
-      <ul>
-        <li>Services by appointment</li>
-        <li>Flexible club drop-off, arranged by phone</li>
-        <li>Call or text to schedule a time</li>
-      </ul>
+  <div class="container">
+    <p class="footer-word" aria-hidden="true">Fine Tune</p>
+    <div class="footer-grid">
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="fitting.html">Custom club fitting</a></li>
+          <li><a href="craft.html">Club building &amp; KZG</a></li>
+          <li><a href="repair.html">Club repair</a></li>
+          <li><a href="services.html">Services &amp; prices</a></li>
+          <li><a href="about.html">About Jeff &amp; James</a></li>
+          <li><a href="expert-notes.html">Expert notes</a></li>
+          <li><a href="golf-club-fitting-akron-oh.html">Fitting near Akron</a></li>
+          <li><a href="golf-club-fitting-medina-oh.html">Fitting near Medina</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <ul>
+          <li><address>130 Reimer Rd<br>Wadsworth, OH 44281</address></li>
+          <li><a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a>, call or text</li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=130+Reimer+Rd%2C+Wadsworth%2C+OH+44281" target="_blank" rel="noopener">Get directions</a></li>
+          <li><a href="https://maps.app.goo.gl/mqLa4XzYkEKV1N688" target="_blank" rel="noopener">See us on Google</a></li>
+          <li><a href="https://www.instagram.com/finetunegolf/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="FineTuneGolf.vcf" download="FineTuneGolf.vcf" type="text/vcard">Save contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <ul>
+          <li>Friday to Monday, 11 AM to 4:30 PM</li>
+          <li>Closed Tuesday to Thursday</li>
+          <li>Fittings by appointment</li>
+          <li>Drop-offs arranged by phone</li>
+        </ul>
+      </div>
     </div>
   </div>
   <div class="container footer-bottom">

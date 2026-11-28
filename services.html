@@ -16,9 +16,9 @@
   <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#121614">
-  <link rel="preload" href="assets/fonts/plus-jakarta-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <meta name="theme-color" content="#eceeeb">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
   <meta property="og:image" content="https://finetunegolf.net/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -65,51 +65,34 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 
 
-<div class="topbar">
-  <div class="container topbar-inner">
-    <div class="topbar-items">
-      <a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a>
-      <span>130 Reimer Rd, Wadsworth, OH</span>
-    </div>
-    <span class="status-pill">Open Fri&ndash;Mon, 11 AM&ndash;4:30 PM &middot; call or text</span>
-  </div>
-</div>
-
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="index.html" aria-label="Fine Tune Golf home">
-      <img src="assets/img/logo-mark.webp" srcset="assets/img/logo-mark@2x.webp 2x" width="46" height="46" alt="">
-      <span class="brand-text">
-        <span class="brand-name">Fine Tune</span>
-        <span class="brand-sub">Golf &middot; Fitting &amp; Repair</span>
-      </span>
+      <img src="assets/img/logo-mark.webp" srcset="assets/img/logo-mark@2x.webp 2x" width="42" height="42" alt="">
+      <span class="brand-text"><span class="brand-name">Fine Tune Golf</span><span class="brand-sub">Wadsworth, Ohio</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li class="has-sub">
-          <a href="services.html" aria-current="page">Services</a>
-          <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Show service pages"></button>
-          <ul class="sub-menu" id="services-menu">
-            <li><a href="fitting.html">Custom Club Fitting</a></li>
-            <li><a href="repair.html">Club Repair</a></li>
-          </ul>
-        </li>
+        <li><a href="fitting.html">Fitting</a></li>
+        <li><a href="craft.html">Building</a></li>
+        <li><a href="repair.html">Repair</a></li>
+        <li><a href="services.html" aria-current="page">Prices</a></li>
         <li class="has-sub">
           <a href="about.html">About</a>
           <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="about-menu" aria-label="Show about pages"></button>
           <ul class="sub-menu" id="about-menu">
-            <li><a href="about.html">Our Story</a></li>
-            <li><a href="craft.html">Our Craft &amp; KZG</a></li>
-            <li><a href="expert-notes.html">Expert Notes</a></li>
+            <li><a href="about.html">Jeff &amp; James</a></li>
+            <li><a href="craft.html">Our craft &amp; KZG</a></li>
+            <li><a href="expert-notes.html">Expert notes</a></li>
           </ul>
         </li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <a class="btn btn-gold btn-sm nav-cta" href="contact.html?service=custom-fitting#booking">Book an appointment</a>
+      <a class="nav-phone" href="tel:+13307152282">(330) 715-2282</a>
+      <a class="btn btn-gold nav-cta" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
     </nav>
   </div>
 </header>
@@ -124,8 +107,7 @@
           <li aria-current="page">Services</li>
         </ol>
       </nav>
-      <p class="eyebrow">Services</p>
-      <h1>Golf club services <em>and prices</em>.</h1>
+      <h1>Golf club services and prices.</h1>
       <p class="lead">Whether you're building a new set or repairing the clubs you already own, every service at Fine Tune Golf gets the same attention to detail.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="contact.html?service=custom-fitting#booking">Book a fitting</a>
@@ -136,131 +118,86 @@
 
   <section class="section" id="what-we-do" aria-labelledby="what-title">
     <div class="container">
-      <div class="section-head center reveal">
-        <p class="eyebrow">What we do</p>
-        <h2 id="what-title">What golf club services does Fine Tune Golf offer in Wadsworth?</h2>
-        <p>Every job is measured on our Mitchell Golf equipment, so we check specs ourselves instead of trusting the label. Prices are listed below.</p>
+      <div class="section-head">
+        <h2 id="what-title">Three things we do</h2>
+        <p>Every job is measured on our Mitchell Golf equipment, so we check specs ourselves instead of trusting the label.</p>
       </div>
-
-      <div class="grid grid-3">
-        <article class="card reveal" id="fitting">
-          <h3>Custom club fitting</h3>
-          <p>We look at your swing speed, tempo and ball flight, then match <span class="kzg-chrome">KZG</span> heads, shafts, loft, lie and grip size to you.</p>
-          <a class="link-arrow" href="fitting.html">How a fitting works</a>
-        </article>
-        <article class="card reveal" id="building">
-          <h3>Club building</h3>
-          <p>Hand-built sets, with every shaft frequency measured and matched, and loft and lie set to your specs.</p>
-          <a class="link-arrow" href="craft.html">How we build</a>
-        </article>
-        <article class="card reveal" id="repair">
-          <h3>Club repair</h3>
-          <p>Reshafting, regripping, loft and lie adjustment and component repairs, with an honest take on what your clubs actually need.</p>
-          <a class="link-arrow" href="repair.html">All repair services</a>
-        </article>
-      </div>
+      <ul class="service-index">
+        <li id="fitting"><a href="fitting.html"><b>Custom fitting</b><span>Swing speed, tempo and ball flight, then <span class="kzg-chrome">KZG</span> heads, shafts, loft, lie and grip size matched to you.</span></a></li>
+        <li id="building"><a href="craft.html"><b>Club building</b><span>Hand-built sets, every shaft frequency measured and matched, loft and lie set to your specs.</span></a></li>
+        <li id="repair"><a href="repair.html"><b>Club repair</b><span>Reshafting, regripping, loft and lie and component repairs, with an honest take on what your clubs need.</span></a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section section-tint" id="pricing" aria-labelledby="pricing-title">
+  <section class="section section-white" id="pricing" aria-labelledby="pricing-title">
     <div class="container">
-      <div class="section-head center reveal">
-        <p class="eyebrow">Pricing</p>
-        <h2 id="pricing-title">How much does golf club regripping and reshafting cost?</h2>
-        <p>Regrips start at $5 per club, steel reshafts are $30 and loft and lie adjustments are $7 per club. All services are by appointment, and club drop-offs can be arranged by phone.</p>
-        <p class="price-labor">Prices shown are labor only. Grips, shafts, adapters and other components are additional.</p>
+      <div class="section-head">
+        <h2 id="pricing-title">The price board</h2>
+        <p>Regrips start at $5 per club, steel reshafts are $30 and loft and lie adjustments are $7 per club. Prices are labor only; grips, shafts, adapters and other parts are extra. All services are by appointment.</p>
       </div>
 
-      <div class="most-booked reveal" aria-label="Most booked services">
-        <p class="most-booked-title">Most booked</p>
-        <ul class="most-booked-list">
-          <li><span>Regrip, from our shop</span><strong>$5<small> per club + grip</small></strong></li>
-          <li><span>Steel reshaft</span><strong>$30<small> per club</small></strong></li>
-          <li><span>Loft &amp; lie, single club</span><strong>$7<small> per club</small></strong></li>
-        </ul>
-      </div>
-      <div class="price-grid">
-
-        <article class="price-card reveal" aria-labelledby="price-loft">
-          <header class="price-card-head">
-            <h3 id="price-loft">Loft &amp; Lie Calibration</h3>
-            <p>Measured on our Mitchell Steelclub&reg; machine.</p>
-          </header>
-          <ul class="price-list">
-            <li class="price-row"><div class="price-main"><span class="price-name">Loft &amp; Lie Adjustment</span><span class="price-note">Loft, lie, or both, measured and bent to spec on our Mitchell Steelclub&reg; machine.</span></div><div class="price-amount">$7<span class="price-unit">per club</span></div></li>
-            <li class="price-row"><div class="price-main"><span class="price-name">Full Iron Set Calibration <span class="price-badge price-badge-inline">Best Value</span></span><span class="price-note">Up to 8 clubs, with a written before-and-after spec sheet. Additional irons or wedges $6 each.</span></div><div class="price-amount">$50<span class="price-unit">up to 8 clubs</span></div></li>
-            <li class="price-row"><div class="price-main"><span class="price-name">Precision Spec Blueprint</span><span class="price-note">Digital and physical log of length, loft and lie for every club.</span></div><div class="price-amount">$10<span class="price-unit">per club</span></div></li>
+      <div class="price-board">
+        <section class="pb-group" aria-labelledby="price-loft">
+          <h3 id="price-loft">Loft &amp; lie</h3>
+          <ul class="board-list">
+            <li><span class="name">Loft &amp; lie adjustment<small>Loft, lie or both, measured and bent to spec on our Mitchell Steelclub</small></span><span class="amt">$7<small>per club</small></span></li>
+            <li><span class="name">Full iron set calibration<small>Up to 8 clubs, with a written before-and-after spec sheet. Additional irons or wedges $6 each.</small></span><span class="amt">$50<small>up to 8 clubs</small></span></li>
+            <li><span class="name">Precision spec blueprint<small>Digital and physical log of length, loft and lie for every club</small></span><span class="amt">$10<small>per club</small></span></li>
           </ul>
-          <figure class="spec-sheet" aria-labelledby="sheet-cap">
-            <figcaption id="sheet-cap"><span class="price-badge price-badge-inline">Sample</span> Spec sheet you receive &middot; 7-iron</figcaption>
-            <table>
-              <thead>
-                <tr><th scope="col">Spec</th><th scope="col">Before</th><th scope="col">Target</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Loft</th><td>31.5&deg;</td><td class="spec-hit">31.0&deg;</td></tr>
-                <tr><th scope="row">Lie</th><td>63.0&deg;</td><td class="spec-hit">62.0&deg;</td></tr>
-                <tr><th scope="row">Length</th><td colspan="2">37.00&Prime;</td></tr>
-                <tr><th scope="row">Swing weight</th><td colspan="2">D2</td></tr>
-                <tr><th scope="row">Frequency</th><td colspan="2">312 CPM</td></tr>
-              </tbody>
-            </table>
-          </figure>
-        </article>
-
-        <article class="price-card reveal" aria-labelledby="price-grips">
-          <header class="price-card-head">
-            <h3 id="price-grips">Regripping &amp; Grip Services</h3>
-            <p>Precision alignment and custom tape build-up on every grip.</p>
-          </header>
-          <ul class="price-list">
-            <li class="price-row"><div class="price-main"><span class="price-name">Standard Regripping</span><span class="price-note">Old grip removed, shaft prepped, new shop grip installed to your exact size. Custom tape build-up included.</span></div><div class="price-amount">$5<span class="price-unit">per club + grip</span></div></li>
-            <li class="price-row"><div class="price-main"><span class="price-name">Outside Grip Installation</span><span class="price-note">Bring your own grips; includes full shaft prep, alignment and secure installation. Saving an old grip intact is also $8.</span></div><div class="price-amount">$8<span class="price-unit">per club</span></div></li>
-            <li class="price-row"><div class="price-main"><span class="price-name">Putter regrip</span><span class="price-note">Precision square-to-face alignment for a consistent stroke.</span></div><div class="price-amount">$10</div></li>
+        </section>
+        <section class="pb-group" aria-labelledby="price-grips">
+          <h3 id="price-grips">Grips</h3>
+          <ul class="board-list">
+            <li><span class="name">Standard regrip<small>Old grip removed, shaft prepped, new shop grip installed to your size. Custom tape build-up included.</small></span><span class="amt">$5<small>per club + grip</small></span></li>
+            <li><span class="name">Outside grip installation<small>Bring your own grips; full shaft prep, alignment and installation. Saving an old grip intact is also $8.</small></span><span class="amt">$8<small>per club</small></span></li>
+            <li><span class="name">Putter regrip<small>Square-to-face alignment for a consistent stroke</small></span><span class="amt">$10</span></li>
           </ul>
-        </article>
-
-        <article class="price-card reveal" aria-labelledby="price-shafts">
-          <header class="price-card-head">
-            <h3 id="price-shafts">Shaft Services</h3>
-            <p>Every reshaft includes spine alignment at no extra charge.</p>
-          </header>
-          <ul class="price-list">
-<li class="price-row"><div class="price-main"><span class="price-name">Steel reshaft</span></div><div class="price-amount">$30<span class="price-unit">per club</span></div></li>
-<li class="price-row"><div class="price-main"><span class="price-name">Graphite reshaft</span></div><div class="price-amount">$35<span class="price-unit">per club</span></div></li>
-            <li class="price-row"><div class="price-main"><span class="price-name">Adapter install or shaft removal</span><span class="price-note">Removed shafts are saved</span></div><div class="price-amount">$20</div></li>
-            <li class="price-row"><div class="price-main"><span class="price-name">Shorten or extend shaft</span><span class="price-note">Extension included. Regrip is extra.</span></div><div class="price-amount">$10</div></li>
-          </ul>
-        </article>
-
-        <article class="price-card reveal" aria-labelledby="price-building">
-          <header class="price-card-head">
-            <h3 id="price-building">Club Building &amp; Repairs</h3>
-            <p>Custom builds and repairs, backed by Mitchell Golf club-building training.</p>
-          </header>
-          <ul class="price-list">
-            <li class="price-row"><div class="price-main"><span class="price-name">Custom club assembly</span><span class="price-note">Spine aligned, swing weighted, grip installed</span></div><div class="price-amount">$35<span class="price-unit">per club</span></div></li>
-            <li class="price-row"><div class="price-main"><span class="price-name">Custom iron set assembly</span><span class="price-note">8 clubs, parallel 0.370-inch tip, frequency matched. Saves $10 against $35 per club ($280).</span></div><div class="price-amount">$270<span class="price-unit">8 clubs</span></div></li>
-            <li class="price-row"><div class="price-main"><span class="price-name">Swing weight adjustment</span><span class="price-note">Lead tape $5, tip weight $10</span></div><div class="price-amount">$5&ndash;$10<span class="price-unit">per club</span></div></li>
-                        <li class="price-row"><div class="price-main"><span class="price-name">Club rebuilds and other repairs</span><span class="price-note">Quoted per job</span></div><div class="price-amount">Quote</div></li>
+        </section>
+        <section class="pb-group" aria-labelledby="price-shafts">
+          <h3 id="price-shafts">Shafts</h3>
+          <ul class="board-list">
+            <li><span class="name">Steel reshaft<small>Spine alignment included</small></span><span class="amt">$30<small>per club</small></span></li>
+            <li><span class="name">Graphite reshaft<small>Spine alignment included</small></span><span class="amt">$35<small>per club</small></span></li>
+            <li><span class="name">Adapter install or shaft removal<small>Removed shafts are saved</small></span><span class="amt">$20</span></li>
+            <li><span class="name">Shorten or extend shaft<small>Extension included. Regrip is extra.</small></span><span class="amt">$10</span></li>
           </ul>
-        </article>
-
+        </section>
+        <section class="pb-group" aria-labelledby="price-building">
+          <h3 id="price-building">Building &amp; repairs</h3>
+          <ul class="board-list">
+            <li><span class="name">Custom club assembly<small>Spine aligned, swing weighted, grip installed</small></span><span class="amt">$35<small>per club</small></span></li>
+            <li><span class="name">Custom iron set assembly<small>8 clubs, parallel 0.370-inch tip, frequency matched. Saves $10 against $35 per club ($280).</small></span><span class="amt">$270<small>8 clubs</small></span></li>
+            <li><span class="name">Swing weight adjustment<small>Lead tape $5, tip weight $10</small></span><span class="amt">$5&ndash;$10<small>per club</small></span></li>
+            <li><span class="name">Club rebuilds and other repairs<small>Quoted per job</small></span><span class="amt">Quote</span></li>
+          </ul>
+        </section>
       </div>
 
-      <div class="btn-row center" style="margin-top: 48px;">
+      <div class="btn-row">
         <a class="btn btn-gold" href="contact.html?service=club-repair#booking">Book an appointment</a>
         <a class="btn btn-outline" href="tel:+13307152282">Call or text <span class="mono">(330) 715-2282</span></a>
       </div>
-      <p class="callout reveal">Text <a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a> to arrange a flexible drop-off—most regrips and loft/lie sets are ready same-day or within 24 hours.</p>
-      <p class="callout callout-soft reveal">Not sure if your specs have drifted? Book a quick appointment for a complimentary single-club spot check on our Mitchell machine.</p>
+      <p class="board-note">Text <a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a> to arrange a drop-off. Most regrips and loft and lie sets are usually ready within 48 hours. Not sure your specs have drifted? Ask for a free single-club spot check on our Mitchell machine.</p>
+    </div>
+  </section>
+
+  <section class="section" id="spec-sheet" aria-labelledby="sheet-title">
+    <div class="container sheet-feature">
+      <div>
+        <h2 id="sheet-title">The spec sheet you take home</h2>
+        <p class="lead">Every full set calibration comes with a written before-and-after sheet: loft, lie, length, swing weight and shaft frequency for each club, measured on our Mitchell Golf machines.</p>
+        <p>Keep it in your bag. Next time, we start from your numbers instead of guessing.</p>
+      </div>
+      <figure class="sheet-photo mill">
+        <img src="assets/img/spec-sheet.jpg" width="1386" height="1049" loading="lazy" decoding="async" alt="The blank Fine Tune Golf club specification sheet, with columns for head, shaft, CPM, length, loft and lie before and after, swing weight and grip for every club">
+      </figure>
     </div>
   </section>
 
   <section class="section section-alt" id="price-faq" aria-labelledby="faq-title">
     <div class="container">
       <div class="section-head center reveal">
-        <p class="eyebrow">Common questions</p>
         <h2 id="faq-title">What golf club repairs cost</h2>
         <p>Quick answers to the questions we hear most. All prices are labor; grips, shafts and other parts are extra.</p>
       </div>
@@ -302,7 +239,6 @@
 
   <section class="cta-band" aria-labelledby="cta-title">
     <div class="container">
-      <p class="eyebrow">Not sure what your clubs need?</p>
       <h2 id="cta-title">Tell us what you're working on.</h2>
       <p>We'll recommend the simplest option that solves it, and we'll say so if your clubs are already fine.</p>
       <div class="btn-row reveal">
@@ -315,37 +251,42 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <h2>Explore</h2>
-      <ul>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="fitting.html">Custom Club Fitting</a></li>
-        <li><a href="repair.html">Club Repair</a></li>
-        <li><a href="craft.html">Our Craft</a></li>
-        <li><a href="about.html">About Jeff &amp; James</a></li>
-        <li><a href="expert-notes.html">Expert Notes</a></li>
-        <li><a href="golf-club-fitting-akron-oh.html">Fitting near Akron</a></li>
-        <li><a href="golf-club-fitting-medina-oh.html">Fitting near Medina</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Visit &amp; Contact</h2>
-      <ul>
-        <li><address>Fine Tune Golf<br>130 Reimer Rd<br>Wadsworth, OH 44281<br><a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a></address></li>
-        <li>Serving Wadsworth, Medina County, Akron and Northeast Ohio. Open Fri&ndash;Mon, 11 AM&ndash;4:30 PM.</li>
-        <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=130+Reimer+Rd%2C+Wadsworth%2C+OH+44281" target="_blank" rel="noopener">Get directions</a></li>
-        <li><a href="https://maps.app.goo.gl/mqLa4XzYkEKV1N688" target="_blank" rel="noopener">See us on Google</a></li>
-        <li><a href="FineTuneGolf.vcf" download="FineTuneGolf.vcf" type="text/vcard">Save Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Appointments</h2>
-      <ul>
-        <li>Services by appointment</li>
-        <li>Flexible club drop-off, arranged by phone</li>
-        <li>Call or text to schedule a time</li>
-      </ul>
+  <div class="container">
+    <p class="footer-word" aria-hidden="true">Fine Tune</p>
+    <div class="footer-grid">
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="fitting.html">Custom club fitting</a></li>
+          <li><a href="craft.html">Club building &amp; KZG</a></li>
+          <li><a href="repair.html">Club repair</a></li>
+          <li><a href="services.html">Services &amp; prices</a></li>
+          <li><a href="about.html">About Jeff &amp; James</a></li>
+          <li><a href="expert-notes.html">Expert notes</a></li>
+          <li><a href="golf-club-fitting-akron-oh.html">Fitting near Akron</a></li>
+          <li><a href="golf-club-fitting-medina-oh.html">Fitting near Medina</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <ul>
+          <li><address>130 Reimer Rd<br>Wadsworth, OH 44281</address></li>
+          <li><a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a>, call or text</li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=130+Reimer+Rd%2C+Wadsworth%2C+OH+44281" target="_blank" rel="noopener">Get directions</a></li>
+          <li><a href="https://maps.app.goo.gl/mqLa4XzYkEKV1N688" target="_blank" rel="noopener">See us on Google</a></li>
+          <li><a href="https://www.instagram.com/finetunegolf/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="FineTuneGolf.vcf" download="FineTuneGolf.vcf" type="text/vcard">Save contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <ul>
+          <li>Friday to Monday, 11 AM to 4:30 PM</li>
+          <li>Closed Tuesday to Thursday</li>
+          <li>Fittings by appointment</li>
+          <li>Drop-offs arranged by phone</li>
+        </ul>
+      </div>
     </div>
   </div>
   <div class="container footer-bottom">
