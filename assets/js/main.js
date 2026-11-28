@@ -401,6 +401,35 @@
     return labText && labInclude && labInclude.checked ? labText : '';
   }
 
+  /* Service Estimator hand-off: shown only after "Request a service appointment" (?estimate=1) when a valid
+     estimate is waiting in sessionStorage. The text is rebuilt from the stored selections at current prices.
+     Nothing is sent unless the visitor ticks the (unchecked) box. Independent of the Lab notice above. */
+  var estNotice = document.getElementById('est-notice');
+  var estInclude = document.getElementById('est-include');
+  var estText = '';
+  if (estNotice && estInclude && params.get('estimate') === '1' && window.FTGEstimate) {
+    try {
+      var Est = window.FTGEstimate;
+      var estStored = JSON.parse(window.sessionStorage.getItem('ftg-estimate') || 'null');
+      if (estStored && typeof estStored.version === 'string' && Est.validate(estStored.selections).ok) {
+        var estResult = Est.estimate(estStored.selections);
+        if (!estResult.isEmpty) {
+          estText = Est.toText(estResult, { stale: estStored.version !== Est.PRICING_VERSION });
+        }
+      }
+    } catch (e) {
+      estText = '';
+    }
+    if (estText) {
+      estInclude.checked = false;
+      document.getElementById('est-preview-text').textContent = estText;
+      estNotice.hidden = false;
+    }
+  }
+  function estimateToSend() {
+    return estText && estInclude && estInclude.checked ? estText : '';
+  }
+
   function checkField(input) {
     if (input.type === 'checkbox') {
       return input.checked ? '' : 'Please tick this box so we can reply to you.';
@@ -480,6 +509,9 @@
     if (data.labReport) {
       body.push('', 'Performance Lab report:', data.labReport);
     }
+    if (data.estimate) {
+      body.push('', 'Service estimate:', data.estimate);
+    }
     body = body.join('\n');
 
     return 'mailto:' + CONFIG.contactEmail +
@@ -522,6 +554,7 @@
       ? select.options[select.selectedIndex].text
       : data.service;
     data.labReport = labReportToSend();
+    data.estimate = estimateToSend();
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
@@ -540,6 +573,9 @@
       };
       if (data.labReport) {
         payload['Performance Lab'] = data.labReport;
+      }
+      if (data.estimate) {
+        payload['Estimate'] = data.estimate;
       }
 
       fetch('https://api.web3forms.com/submit', {
