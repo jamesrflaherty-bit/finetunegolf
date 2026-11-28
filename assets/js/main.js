@@ -42,6 +42,7 @@
       return;
     }
     header.classList.toggle('nav-open', open);
+    document.body.classList.toggle('nav-locked', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
@@ -95,7 +96,7 @@
     }
   });
 
-  var desktopQuery = window.matchMedia('(min-width: 1181px)');
+  var desktopQuery = window.matchMedia('(min-width: 1141px)');
   if (desktopQuery.addEventListener) {
     desktopQuery.addEventListener('change', function (event) {
       if (event.matches) {
@@ -104,30 +105,22 @@
     });
   }
 
-  /* Reveal key elements as they scroll into view (once each). Elements that arrive
-     in the same moment, like a row of cards, cascade 120ms apart. */
-  var revealItems = document.querySelectorAll('.reveal');
+  /* Milling reveal: a few chosen photographs open like a pass of the cutter, once each.
+     Text never waits on scroll; only these .mill frames move. */
+  var millItems = document.querySelectorAll('.mill');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !calm) {
-    var observer = new IntersectionObserver(function (entries, obs) {
-      var n = 0;
+    var millObserver = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          if (n > 0) entry.target.style.setProperty('--reveal-delay', Math.min(n, 5) * 120 + 'ms');
-          n++;
-          entry.target.classList.add('is-visible');
+          entry.target.classList.add('is-milled');
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -24px 0px' });
-
-    revealItems.forEach(function (el) {
-      observer.observe(el);
-    });
+    }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+    millItems.forEach(function (el) { millObserver.observe(el); });
   } else {
-    revealItems.forEach(function (el) {
-      el.classList.add('is-visible');
-    });
+    millItems.forEach(function (el) { el.classList.add('is-milled'); });
   }
 
   /* Front-page swing video: loops muted, can be paused, and only appears once the file loads */
@@ -172,13 +165,13 @@
     clip.addEventListener('loadedmetadata', showClip);
 
     clip.addEventListener('error', function () {
-      // If the file is missing, the section stays hidden and the rest of the page is unaffected.
-      swing.hidden = true;
+      // If the clip is missing, only its frame hides; the hero copy and buttons stay put.
+      frame.hidden = true;
     });
 
     // The script is deferred, so the file may already have loaded before these listeners exist
     if (clip.error) {
-      swing.hidden = true;
+      frame.hidden = true;
     } else if (clip.readyState >= 1) {
       showClip();
     }
@@ -249,6 +242,10 @@
 
     trigger.addEventListener('click', function (event) {
       event.preventDefault();
+      // The poster waits too, so a closed lightbox costs nothing on page load
+      if (clip && clip.getAttribute('data-poster') && !clip.getAttribute('poster')) {
+        clip.setAttribute('poster', clip.getAttribute('data-poster'));
+      }
       if (clip && !clip.getAttribute('src')) {
         clip.setAttribute('src', clip.getAttribute('data-src'));
       }
