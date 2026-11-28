@@ -1047,3 +1047,246 @@ h1 em,h2 em{color:var(--green-800)}
 .photo-call b{display:block;font:400 1.05rem/1.2 var(--font-stamp);color:var(--ink);margin-bottom:3px}
 .photo-call small{display:block;color:var(--green-700);font-size:.76rem;margin-top:4px}
 @media (max-width:640px){.photo-call{width:170px;font-size:.76rem;left:calc(var(--x) + 14px);top:auto;bottom:12px}}
+
+/* ======================================================================
+   The Performance Lab (2026-11)
+   Ruled rows, not cards: a 2px green rule over each group, hairlines between rows.
+   Reusable for: Service Estimator, Club Configurator
+   (.choice-set / .choice, .lab-progress, .readout, .flight, .consideration).
+   ====================================================================== */
+.lab-hero{background:var(--sheet);padding:clamp(28px,4vw,56px) 0 clamp(32px,4vw,48px)}
+.lab-hero h1{max-width:18ch}
+.lab-hero .lead{margin-top:22px;max-width:52ch}
+.lab-section{padding:clamp(40px,5vw,72px) 0 clamp(72px,8vw,112px)}
+.lab{min-height:520px}
+.lab noscript p{max-width:60ch;color:var(--ink-2)}
+
+/* Progress: a step strip in the title-block style */
+.lab-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-bottom:clamp(28px,4vw,48px)}
+.lab-progress ol{display:flex;list-style:none;min-width:0}
+.lab-progress li{flex:1 1 0;min-width:0;padding:14px 14px 12px 0;margin-right:14px;border-right:1px solid var(--grid);font:400 1rem/1.25 var(--font-stamp);color:var(--ink-3);position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab-progress li::before{content:"";position:absolute;left:0;right:14px;top:-1px;height:2px;background:transparent;transition:background-color .2s var(--ease-out)}
+.lab-progress li.is-done{color:var(--ink-2)}
+.lab-progress li.is-done::before{background:var(--hair)}
+.lab-progress li.is-current{color:var(--ink)}
+.lab-progress li.is-current::before{background:var(--green-800)}
+.lab-count{align-self:center;padding:0 0 0 18px;font:400 1rem/1.2 var(--font-stamp);color:var(--ink);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+@media (max-width:1100px){
+  .lab-progress li{font-size:0;padding:0;margin-right:4px;border-right:0;height:24px;align-self:center}
+  .lab-progress li::before{right:0;top:11px;height:2px;background:var(--grid)}
+  .lab-progress li.is-current{flex:0 0 auto;font-size:.95rem;height:auto;padding:12px 6px 10px 0;overflow:visible}
+  .lab-progress li.is-current::before{top:-1px}
+  .lab-count{font-size:.92rem;padding-left:12px}
+}
+
+/* A step: the question, with the drawing beside it when it helps */
+.lab-step{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.lab-step.has-aside{grid-template-columns:minmax(0,1fr) minmax(240px,320px)}
+@media (max-width:900px){.lab-step.has-aside{grid-template-columns:minmax(0,1fr)}.lab-step.has-aside .lab-aside{width:100%;max-width:280px}}
+.lab-q{max-width:760px;min-width:0}
+.lab-step fieldset{border:0;margin:0;padding:0;min-width:0}
+.lab-step legend{padding:0 0 14px;float:left;width:100%}
+.lab-step legend+.choice-list{margin-top:8px}
+.lab-step legend+*{clear:both}
+.lab-prompt{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.02em;max-width:30ch}
+.lab-prompt:focus{outline:none}
+.lab-prompt:focus-visible{outline:2px solid var(--green-700);outline-offset:6px}
+.lab-help,.lab-instructions{margin-top:14px;max-width:62ch;color:var(--ink-2)}
+.lab-instructions{color:var(--ink);font-weight:500}
+.lab-link{display:flex;width:max-content;max-width:100%;margin-top:6px}
+.lab-error{margin-top:14px}
+.lab-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.lab-nav .btn[disabled]{opacity:.4;cursor:default;transform:none}
+.lab-skip{min-height:44px;padding:10px 4px;border:0;background:none;font:600 1rem var(--font-body);color:var(--green-800);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;cursor:pointer}
+.lab-skip:hover{color:var(--green-950)}
+
+/* Choices: radio and checkbox rows as ruled entries */
+.choice-list{margin-top:24px;border-top:2px solid var(--green-900)}
+.choice{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:16px;align-items:center;min-height:56px;padding:12px 10px 12px 4px;border-bottom:var(--rule);cursor:pointer;transition:background-color .15s ease}
+.choice-input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.choice-mark{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--steel-500);border-radius:var(--radius);background:var(--white);transition:transform .14s var(--ease-out)}
+.choice-mark svg{width:14px;height:14px;fill:none;stroke:var(--white);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.choice-mark path{stroke-dasharray:16;stroke-dashoffset:16}
+.choice-text{font-size:1.05rem;color:var(--ink-2)}
+.choice-text small{display:block;font-size:.88rem;color:var(--steel-700);margin-top:2px}
+.choice-input:checked+.choice-mark{background:var(--green-900);border-color:var(--green-900)}
+.choice-input:checked+.choice-mark path{stroke-dashoffset:0}
+.choice-input:checked~.choice-text{color:var(--ink);font-weight:600}
+.choice:has(.choice-input:checked){background:var(--sheet)}
+.choice-input:focus-visible+.choice-mark{outline:2px solid var(--green-700);outline-offset:3px}
+.choice:active .choice-mark{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.choice:hover{background:var(--sheet)}.choice:hover .choice-mark{border-color:var(--green-800)}}
+@media (prefers-reduced-motion:no-preference){.choice-input:checked+.choice-mark path{transition:stroke-dashoffset .12s var(--ease-out)}}
+
+/* Numbers and measurements: the value as a serif figure, the unit beside it */
+.lab-field{max-width:760px}
+.lab-number{display:grid;gap:8px;margin-top:22px}
+.lab-number-label{font-weight:700;font-size:.95rem}
+.lab-input-wrap{display:inline-flex;align-items:center;gap:12px}
+.lab-input-wrap input{width:7.5ch;min-height:64px;padding:8px 14px;border:1.5px solid var(--steel-300);border-radius:var(--radius);background:var(--white);font:400 2rem/1 var(--font-stamp);color:var(--ink);font-variant-numeric:tabular-nums lining-nums;transition:border-color .16s ease,box-shadow .16s ease}
+.lab-input-wrap input:hover{border-color:var(--steel-500)}
+.lab-input-wrap input:focus{outline:none;border-color:var(--green-800);box-shadow:0 0 0 3px rgba(26,82,54,.18)}
+.lab-input-wrap input[aria-invalid="true"]{border-color:var(--danger)}
+.lab-unit{font-weight:600;color:var(--steel-700)}
+.lab-measure-fields,.lab-lofts{display:flex;flex-wrap:wrap;gap:0 28px}
+.lab-lofts .lab-input-wrap input{width:5.5ch}
+.lab-toggle{display:inline-flex;flex-wrap:wrap;margin-top:22px;border:1.5px solid var(--green-900);border-radius:var(--radius)}
+.lab-toggle+.lab-measure-fields+.lab-toggle{margin-top:26px}
+.lab-toggle-opt{position:relative;display:block;cursor:pointer}
+.lab-toggle-opt span{display:block;min-height:44px;padding:11px 16px;font-weight:600;font-size:.95rem;color:var(--green-900);transition:background-color .12s ease,color .12s ease}
+.lab-toggle-opt+.lab-toggle-opt span{border-left:1.5px solid var(--green-900)}
+.lab-toggle-opt .choice-input:checked+span{background:var(--green-900);color:var(--white)}
+.lab-toggle-opt .choice-input:focus-visible+span{outline:2px solid var(--green-700);outline-offset:3px}
+.lab-measure>.lab-toggle,.lab-measure>.lab-measure-fields{display:flex;width:max-content;max-width:100%}
+@media (max-width:640px){.lab-nav .btn{flex:1 1 100%}.lab-nav .lab-back{order:2}.lab-nav .lab-skip{order:3}}
+.lab-nav .lab-back[disabled]{display:none}
+
+/* The gate before the report */
+.lab-gate-head .lab-prompt{font-size:clamp(2rem,3.6vw,3rem)}
+
+/* Question change: a short slide and fade in the direction of travel */
+@media (prefers-reduced-motion:no-preference){
+  .lab-stage>.is-entering-fwd{animation:lab-in-fwd .22s var(--ease-out) both}
+  .lab-stage>.is-entering-back{animation:lab-in-back .22s var(--ease-out) both}
+  .lab-results.is-arriving>*{animation:settle .5s var(--ease-out) both}
+  .lab-results.is-arriving>*:nth-child(2){animation-delay:.05s}
+  .lab-results.is-arriving>*:nth-child(3){animation-delay:.1s}
+  .lab-results.is-arriving>*:nth-child(n+4){animation-delay:.15s}
+}
+@keyframes lab-in-fwd{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes lab-in-back{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+/* Ball flight: start direction and curve against the target line, seen from behind the ball */
+.flight{margin:0;padding:16px 0 0;border-top:2px solid var(--green-900)}
+.flight-svg{width:100%;max-width:280px;margin:0 auto;overflow:visible}
+.flight-ref{stroke:var(--grid);stroke-width:1}
+.flight-target{stroke:var(--steel-500);stroke-width:1.5;stroke-dasharray:5 6}
+.flight-pole{stroke:var(--green-900);stroke-width:2}
+.flight-flag{fill:var(--green-700)}
+.flight-path{fill:none;stroke:var(--green-800);stroke-width:3;stroke-linecap:round;transition:opacity .2s ease}
+.flight-ghost{fill:none;stroke:var(--green-700);stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round;opacity:0;transition:opacity .2s ease}
+.flight.is-varies .flight-ghost{opacity:.85}
+.flight.is-varies .flight-path,.flight.is-empty .flight-path{opacity:0}
+.flight-ball{fill:var(--white);stroke:var(--green-900);stroke-width:2}
+.flight-golfer rect{fill:var(--ink-3)}
+.flight-side{font:600 13px var(--font-body);fill:var(--ink-2)}
+.flight-side-note{font:400 11px var(--font-body);fill:var(--green-700)}
+.flight-caption{margin-top:10px;font:400 1.05rem/1.3 var(--font-stamp);color:var(--ink)}
+.flight-note{margin-top:4px;font-size:.82rem;color:var(--ink-3)}
+
+/* Results */
+.lab-results-head h2{font-size:clamp(2rem,3.6vw,3.2rem);max-width:none}
+.lab-results-head h2:focus{outline:none}
+.lab-note{margin-top:16px;max-width:68ch;padding:14px 0 0;border-top:1px solid var(--hair);color:var(--ink-2)}
+.readout{margin-top:clamp(28px,3vw,40px)}
+.readout-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));border-top:2px solid var(--green-900);border-bottom:1px solid var(--hair);margin:0;padding-bottom:6px}
+.readout-cap{font-size:.84rem;color:var(--ink-3);margin:0 0 10px}
+.readout-cell{padding:14px 16px 12px 0;min-width:0}
+.readout-cell dt{font-size:.8rem;color:var(--ink-3)}
+.readout-cell dd{margin:4px 0 0}
+.readout-cell b{display:block;font:400 1.12rem/1.3 var(--font-stamp);color:var(--ink);overflow-wrap:anywhere}
+.readout-src{display:block;margin-top:4px;font-size:.78rem;color:var(--green-700)}
+@media (max-width:520px){.readout-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.readout-cell{margin-right:12px;padding-right:12px}}
+.lab-results-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(40px,5vw,64px)}
+.lab-results-aside{position:sticky;top:calc(var(--header-h) + 24px)}
+@media (max-width:900px){.lab-results-body{grid-template-columns:minmax(0,1fr)}.lab-results-aside{position:static;order:-1;width:100%;max-width:300px}}
+.lab-groups{min-width:0}
+.lab-group+.lab-group{margin-top:clamp(40px,5vw,64px)}
+.lab-group h3{padding-bottom:14px;border-bottom:2px solid var(--green-900)}
+.lab-list{list-style:none}
+.lab-list li{padding:14px 0;border-bottom:var(--rule);color:var(--ink-2)}
+.lab-services{border-top:0}
+.lab-services .name a{color:var(--ink);text-decoration:none}
+.lab-services .name a:hover{color:var(--green-800);text-decoration:underline}
+.lab-services .amt{font-size:clamp(1.6rem,2.4vw,2.2rem)}
+.lab-services .amt-text{font-size:1.3rem;color:var(--green-900)}
+.lab-turnaround{margin-top:14px;font-size:.95rem;color:var(--ink-2)}
+
+/* A consideration: what / why / technical details / how we'd verify it. No scores. */
+.consideration{padding:20px 0 4px;border-bottom:var(--rule)}
+.consideration dl{margin:0}
+.consideration dl>div{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:4px 24px;padding:6px 0 12px}
+.consideration dt{font-size:.85rem;color:var(--ink-3);padding-top:3px}
+.consideration dd{margin:0;color:var(--ink-2);max-width:62ch}
+.consideration .c-what dd{font:400 1.3rem/1.3 var(--font-stamp);color:var(--ink)}
+.c-tech{margin:0 0 8px 0;padding-left:calc(10.5rem + 24px)}
+.c-tech summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;font-weight:600;color:var(--green-800)}
+.c-tech summary::-webkit-details-marker{display:none}
+.c-tech summary::after{content:"+";display:inline-block;width:12px;font:400 1.1rem/1 var(--font-body);text-align:center;transition:transform .2s var(--ease-out)}
+.c-tech[open] summary::after{transform:rotate(45deg)}
+.c-tech-body p{padding:2px 0 10px;max-width:62ch;color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){
+  .lab{interpolate-size:allow-keywords}
+  .c-tech::details-content{height:0;opacity:0;overflow:clip;transition:height .2s var(--ease-out),opacity .2s var(--ease-out),content-visibility .2s allow-discrete}
+  .c-tech[open]::details-content{height:auto;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.c-tech summary::after{transition:none}}
+@media (max-width:640px){
+  .consideration dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .c-tech{padding-left:0}
+}
+
+.lab-actions{margin-top:clamp(40px,5vw,64px);padding-top:24px;border-top:2px solid var(--green-900)}
+.lab-actions .btn-row{margin-top:0}
+.lab-share-note{margin-top:14px;font-size:.92rem;color:var(--ink-3);max-width:62ch}
+.lab-status{margin-top:8px;font-weight:600;color:var(--green-800)}
+.lab-status:empty{display:none}
+.lab-share-field{display:grid;gap:6px;margin-top:14px;max-width:640px;font-weight:700;font-size:.9rem}
+.lab-share-field input{min-height:48px;padding:10px 12px;border:1.5px solid var(--steel-300);border-radius:var(--radius);font:400 .9rem var(--font-body)}
+.lab-edit{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:16px}
+@media (max-width:640px){.lab-actions .btn{flex:1 1 100%}}
+
+/* Entry bands on the home and fitting pages: compact, on the sheet */
+.lab-band{background:var(--sheet);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:clamp(32px,4vw,52px) 0}
+.lab-band-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center}
+.lab-band h2{font-size:clamp(1.7rem,2.6vw,2.4rem);max-width:none}
+.lab-band p{margin-top:10px;color:var(--ink-2);max-width:56ch}
+@media (max-width:760px){.lab-band-grid{grid-template-columns:minmax(0,1fr)}.lab-band .btn{width:100%}}
+.hero-note.lab-line a{font-weight:600}
+
+/* Contact form: the opt-in report notice */
+.lab-notice{margin:0 0 28px;padding:20px 0 4px;border-top:2px solid var(--green-900)}
+.lab-notice[hidden]{display:none}
+.lab-notice h3{font-size:1.4rem}
+.lab-notice p{margin-top:8px;color:var(--ink-2);max-width:62ch}
+.lab-notice .checkbox-row{margin-top:16px;font-weight:600}
+.lab-preview{margin-top:14px}
+.lab-preview summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;font-weight:600;color:var(--green-800)}
+.lab-preview pre{margin:8px 0 0;max-height:360px;overflow:auto;padding:14px;background:var(--white);border:1px solid var(--hair);border-radius:var(--radius);font:400 .84rem/1.5 var(--font-body);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+
+/* Print or save as PDF: the report alone */
+@media print{
+  .site-header,.site-footer,.mobile-bar,.skip-link,.lab-hero,.page-titleblock,.cta-band,.lab-progress,.lab-actions,.lab-edit,.lab-step,.click-ripple{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .lab-section{padding:0}
+  .lab,.lab-stage{min-height:0}
+  .lab-results>*{animation:none!important}
+  .lab-results-body{display:block;margin-top:18pt}
+  .lab-results-aside{position:static;max-width:220px;margin:0 0 18pt}
+  .flight{break-inside:avoid}
+  .readout-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .consideration,.readout-cell,.lab-list li,.lab-services li{break-inside:avoid}
+  .lab-group h3{break-after:avoid}
+  .c-tech{padding-left:0}
+  .c-tech summary::after{display:none}
+  .c-tech::details-content{height:auto!important;opacity:1!important}
+  .lab a{color:inherit;text-decoration:none}
+  .lab-results-head::after{content:"finetunegolf.net/performance-lab.html";display:block;margin-top:8pt;font-size:9pt;color:#555}
+}
+/* Single-choice answers read as radios: round mark with a filled dot; multi-select keeps the square tick */
+.choice-input[type="radio"]+.choice-mark{border-radius:50%}
+.choice-input[type="radio"]+.choice-mark svg{display:none}
+.choice-input[type="radio"]:checked+.choice-mark{background:var(--white);box-shadow:inset 0 0 0 5px var(--green-900)}
+/* Lab page: the first question and its answers belong on the first screen */
+.lab-hero{padding:clamp(20px,3vw,36px) 0 clamp(20px,2.5vw,28px)}
+.lab-hero h1{font-size:clamp(2.2rem,3.6vw,3.4rem)}
+.lab-hero .lead{margin-top:12px}
+@media (max-width:640px){.lab-glance .titleblock-grid{grid-template-columns:1fr 1fr;column-gap:16px}.lab-glance .cell{padding:10px 0}.lab-glance .cell b{font-size:1rem}}
+
+/* Finish-review fixes for the Lab */
+.lab-glance .titleblock-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lab-glance .cell:last-child{border-right:0;margin-right:0}
+@media (max-width:640px){.lab-glance .titleblock-grid{grid-template-columns:1fr 1fr}}
+.instr{color:var(--green-700);font-weight:500}
+body.lab-showing-results .lab-glance,body.lab-showing-results .lab-hero .lead{display:none}
+body.lab-showing-results .lab-hero{padding-bottom:12px}
