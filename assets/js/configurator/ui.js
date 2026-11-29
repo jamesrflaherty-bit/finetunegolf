@@ -36,6 +36,10 @@
   var uid = 0;
   function id(p) { uid += 1; return 'cfg-' + p + '-' + uid; }
   function money(c) { return B.money(c); }
+  /* A part's price as shown: an approved price, the catalog's own wording ("Contact us for pricing"), or a quote. */
+  function priceOf(x) { return x.priceText || (typeof x.priceCents === 'number' ? money(x.priceCents) : B.QUOTE); }
+  var COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  function countWord(n) { return COUNT[n] || String(n); }
   function range(list) { var lo = Math.min.apply(null, list); var hi = Math.max.apply(null, list); return lo === hi ? lo + ' g' : lo + '–' + hi + ' g'; }
   function uniq(list) { return list.filter(function (v, i) { return list.indexOf(v) === i; }); }
 
@@ -101,7 +105,7 @@
   function stepShaft() {
     var rows = CAT.shafts.map(function (s) {
       var flexes = uniq(s.options.map(function (o) { return o.flex; }));
-      var note = [s.tier, range(s.options.map(function (o) { return o.weightGrams; })), flexes[0] + (flexes.length > 1 ? ' to ' + flexes[flexes.length - 1] : ''), typeof s.priceCents === 'number' ? money(s.priceCents) : B.QUOTE].join(' · ');
+      var note = [s.tier, range(s.options.map(function (o) { return o.weightGrams; })), flexes[0] + (flexes.length > 1 ? ' to ' + flexes[flexes.length - 1] : ''), priceOf(s)].filter(Boolean).join(' · ');
       var row = choice('cfg-shaft', s.id, s.manufacturer + ' ' + s.model, note, function (v) { state.shaft = v; state.shaftOpt = null; changed('shaft'); });
       row.setAttribute('data-shaft-tier', s.tier || '');
       return row;
@@ -111,7 +115,7 @@
       : h('p', { className: 'cfg-hint cfg-verify', text: 'We’re confirming the TiC6 adapter sleeve’s shaft size with KZG. Until then each shaft shows “We’ll confirm the sleeve fit”, and you can still send your build as a question.' });
     return h('section', { className: 'cfg-step', id: 'cfg-step-shaft', 'aria-labelledby': 'cfg-h-shaft' }, [
       h('h3', { className: 'cfg-step-title', id: 'cfg-h-shaft' }, [h('span', { className: 'cfg-n', 'aria-hidden': 'true', text: '2' }), 'Shaft']),
-      h('p', { className: 'cfg-lead', text: 'Five graphite driver shafts. Each shows the weights and labeled flexes its maker publishes.' }),
+      h('p', { className: 'cfg-lead', text: countWord(CAT.shafts.length) + ' graphite driver shafts. Each shows the weights and labeled flexes its maker publishes.' }),
       sleeveNote,
       tierFilter('shaft', CAT.shafts),
       group('Choose a shaft', rows),
@@ -129,7 +133,7 @@
       h('option', { value: D, text: 'Discuss at my fitting' })
     ].concat(s.options.map(function (o, i) { return h('option', { value: String(i), text: C.shaftOptionLabel(s, i) }); })));
     select.value = state.shaftOpt === null || state.shaftOpt === undefined ? '' : String(state.shaftOpt);
-    var cols = [['variant', 'Profile'], ['flex', 'Flex'], ['weightGrams', 'Weight (g)'], ['torque', 'Torque'], ['trajectory', 'Trajectory'], ['launch', 'Launch'], ['spin', 'Spin'], ['bendPoint', 'Bend point']]
+    var cols = [['variant', 'Profile'], ['flex', 'Flex'], ['weightGrams', 'Weight (g)'], ['parallelTip', 'Parallel tip'], ['cpm', 'CPM'], ['torque', 'Torque'], ['trajectory', 'Trajectory'], ['launch', 'Launch'], ['spin', 'Spin'], ['bendPoint', 'Bend point']]
       .filter(function (c) { return s.options.some(function (o) { return o[c[0]] !== undefined; }); });
     var table = h('div', { className: 'table-wrap cfg-table', tabindex: '0', role: 'region', 'aria-label': s.model + ' options table, scrollable' }, [h('table', null, [
       h('caption', { className: 'visually-hidden', text: s.model + ' options as published by ' + s.manufacturer }),
@@ -155,7 +159,7 @@
   var gripMsg = h('div', { className: 'cfg-msgs', 'aria-live': 'polite' });
   function stepGrip() {
     var rows = CAT.grips.map(function (g) {
-      var note = [g.tier, typeof g.priceCents === 'number' ? money(g.priceCents) : B.QUOTE, g.sizes.map(function (z) { return z.size.toLowerCase(); }).join(', ')].join(' · ');
+      var note = [g.tier, priceOf(g), g.sizes.map(function (z) { return z.size.toLowerCase(); }).join(', ')].join(' · ');
       var row = choice('cfg-grip', g.id, g.manufacturer + ' ' + g.model, note, function (v) { state.grip = v; state.gripSize = 'measure'; changed('grip'); });
       row.setAttribute('data-grip-tier', g.tier || '');
       return row;
@@ -277,7 +281,7 @@
     });
 
     var fig = r.total !== null ? money(r.total) : money(r.pricedCents);
-    var label = r.total !== null ? 'Preliminary estimate' : 'Priced items so far';
+    var label = r.total !== null ? 'Preliminary estimate' : (r.contact ? 'Known component prices' : 'Priced items so far');
     if (figEl.getAttribute('data-v') !== label + fig) {
       figEl.setAttribute('data-v', label + fig);
       clear(figEl);
@@ -286,6 +290,7 @@
       if (!reduce.matches) { figEl.classList.remove('is-new'); void figEl.offsetWidth; figEl.classList.add('is-new'); }
     }
     figNote.textContent = r.total !== null ? 'Everything is priced. Final pricing is confirmed with you.'
+      : r.contact ? 'Not a build total. ' + B.PERSONAL + (shaft ? ' Contact us for the ' + shaft.manufacturer + ' ' + shaft.model + ' price.' : '')
       : (r.quote.length ? r.quote.length + (r.quote.length === 1 ? ' part is' : ' parts are') + ' to quote or confirm at your fitting, so there’s no total yet.' : 'Finish your choices to see a preliminary estimate.');
 
     clear(checkEl);
@@ -310,7 +315,7 @@
     setCall('head', head.manufacturer + ' ' + head.model + (loft ? ' · ' + C.fmtLoft(loft.loft) : ''));
     setCall('head-sub', loft ? 'Nominal loft' + (state.hand ? ', ' + (state.hand === 'right' ? 'right-handed' : 'left-handed') : '') : (state.loft === D ? 'Loft at your fitting' : 'Loft chosen in your build'));
     setCall('shaft', shaft ? shaft.manufacturer + ' ' + shaft.model : (state.shaft === D ? 'Shaft at your fitting' : 'Shaft'));
-    setCall('shaft-sub', shaft && state.shaftOpt !== null && state.shaftOpt !== undefined && state.shaftOpt !== D ? C.shaftOptionLabel(shaft, state.shaftOpt) : (shaft ? 'Weight and flex to choose' : 'Five to explore'));
+    setCall('shaft-sub', shaft && state.shaftOpt !== null && state.shaftOpt !== undefined && state.shaftOpt !== D ? C.shaftOptionLabel(shaft, state.shaftOpt) : (shaft ? 'Weight and flex to choose' : countWord(CAT.shafts.length) + ' to explore'));
   }
 
   /* Phone bar: a one-line summary while the build sheet is out of view. */
@@ -319,7 +324,8 @@
   function updateBar(r, bad) {
     if (!bar || !barFig) { return; }
     barFig.textContent = bad ? 'Resolve ' + bad + (bad === 1 ? ' item' : ' items')
-      : r.total !== null ? 'Estimate ' + money(r.total) : (r.pricedCents ? 'Priced ' + money(r.pricedCents) + (r.quote.length ? ' + ' + r.quote.length + ' to quote' : '') : 'Start your build');
+      : r.total !== null ? 'Estimate ' + money(r.total) : r.contact ? money(r.pricedCents) + ' + quote'
+      : (r.pricedCents ? 'Priced ' + money(r.pricedCents) + (r.quote.length ? ' + ' + r.quote.length + ' to quote' : '') : 'Start your build');
   }
   if (bar && 'IntersectionObserver' in window) {
     bar.hidden = false;

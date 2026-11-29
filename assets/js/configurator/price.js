@@ -3,7 +3,8 @@
    Node: module.exports.
    Labor comes from the Service Estimator's own engine (custom club assembly), so it can never drift from the
    price board. Component prices come only from the approved catalog. Any part without an approved price, or
-   left for the fitting, makes the whole build "to quote": no total is shown. */
+   left for the fitting, makes the whole build "to quote": no total is shown. A part priced "contact us" (every KZG
+   shaft) is never counted as $0: the known prices are shown on their own and the build needs a personalized quote. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory(require('../estimator/calc.js'), require('./compat.js'));
@@ -14,6 +15,7 @@
   var DISCUSS = C.DISCUSS;
   var QUOTE = 'Custom quote required';
   var AT_FITTING = 'Confirmed at your fitting';
+  var PERSONAL = 'A personalized quote is required to determine the complete build price.';
   var HAND = { right: 'right-handed', left: 'left-handed' };
   var HOSEL = { fitting: 'Set at your fitting', lower: 'Prefers a lower launch', higher: 'Prefers a higher launch' };
   var LENGTH = { discuss: 'Length at your fitting', standard: 'Standard for the shaft', longer: 'Prefers a little longer', shorter: 'Prefers a little shorter' };
@@ -50,7 +52,8 @@
       var s = C.byId(cat.shafts, sel.shaft);
       if (s) {
         var opt = sel.shaftOpt === DISCUSS ? 'weight and flex at your fitting' : (sel.shaftOpt !== null && sel.shaftOpt !== undefined ? C.shaftOptionLabel(s, sel.shaftOpt) : 'weight and flex not chosen');
-        lines.push({ part: 'shaft', label: s.manufacturer + ' ' + s.model + ', ' + opt, cents: typeof s.priceCents === 'number' ? s.priceCents : null, text: QUOTE });
+        var contact = !!s.priceText;
+        lines.push({ part: 'shaft', label: s.manufacturer + ' ' + s.model + ', ' + opt, cents: !contact && typeof s.priceCents === 'number' ? s.priceCents : null, text: contact ? s.priceText : QUOTE, contact: contact });
       }
     }
 
@@ -76,8 +79,9 @@
       if (l.included) { return; }
       if (typeof l.cents === 'number') { priced += l.cents; } else { quote.push(l.part); }
     });
-    var total = quote.length === 0 && check.status === 'complete' ? priced : null;
-    return { lines: lines, pricedCents: priced, quote: quote, total: total, check: check };
+    var contactPriced = lines.some(function (l) { return l.contact; });
+    var total = quote.length === 0 && !contactPriced && check.status === 'complete' ? priced : null;
+    return { lines: lines, pricedCents: priced, quote: quote, total: total, contact: contactPriced, check: check };
   }
 
   function advText(sel) {
@@ -102,7 +106,9 @@
     var labor = r.lines.filter(function (l) { return l.part === 'labor'; })[0];
     out.push('- Custom club assembly: ' + money(labor.cents) + (labor.note ? ' (includes ' + labor.note.charAt(0).toLowerCase() + labor.note.slice(1).replace(/\.$/, '') + ')' : ''));
     out.push('', 'Advanced: ' + advText(sel).join('; ') + '.');
-    out.push('', r.total !== null ? 'Preliminary estimate: ' + money(r.total) : 'Priced items: ' + money(r.pricedCents) + (r.quote.length ? '. To quote or confirm at your fitting: ' + r.quote.length + (r.quote.length === 1 ? ' item' : ' items') + '.' : '.'));
+    if (r.total !== null) { out.push('', 'Preliminary estimate: ' + money(r.total)); }
+    else if (r.contact) { out.push('', 'Known component prices: ' + money(r.pricedCents) + ' (shown separately above; not a build total).', PERSONAL); }
+    else { out.push('', 'Priced items: ' + money(r.pricedCents) + (r.quote.length ? '. To quote or confirm at your fitting: ' + r.quote.length + (r.quote.length === 1 ? ' item' : ' items') + '.' : '.')); }
     if (r.check.items.length) {
       out.push('', 'For us to confirm:');
       r.check.items.forEach(function (i) { out.push('- ' + i.text + (i.level === 'incompatible' ? ' (not compatible as chosen)' : '')); });
@@ -163,7 +169,7 @@
   }
 
   return {
-    QUOTE: QUOTE, AT_FITTING: AT_FITTING, DISCLAIMER: DISCLAIMER, HOSEL: HOSEL, LENGTH: LENGTH,
+    QUOTE: QUOTE, AT_FITTING: AT_FITTING, PERSONAL: PERSONAL, DISCLAIMER: DISCLAIMER, HOSEL: HOSEL, LENGTH: LENGTH,
     money: money, laborCents: laborCents, compute: compute, toText: toText, advText: advText, encode: encode, decode: decode, headLabel: headLabel
   };
 }));
