@@ -45,6 +45,34 @@
     document.body.classList.toggle('nav-locked', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    /* While the menu covers the page, the page behind it can't be tapped or tabbed into. */
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== header && el.tagName !== 'SCRIPT') { el.inert = open; }
+    });
+    /* On phones, a page that lives under About opens that group so the current page is in view. */
+    if (open && !desktopNav()) {
+      var cur = nav && nav.querySelector('.sub-menu li:not(.sub-dup) [aria-current="page"]');
+      var item = cur && cur.closest('.has-sub');
+      if (item) {
+        item.classList.add('is-open');
+        var b = item.querySelector('.sub-toggle');
+        if (b) { b.setAttribute('aria-expanded', 'true'); }
+      }
+    }
+  }
+  function desktopNav() {
+    return window.matchMedia('(min-width: 1141px)').matches;
+  }
+
+  /* Current page for the tools and the About links (the main links carry it in the markup). */
+  if (nav) {
+    var here = location.pathname.replace(/\/index\.html$/, '/');
+    nav.querySelectorAll('.nav-tools a, .sub-menu a').forEach(function (a) {
+      var url = new URL(a.getAttribute('href'), location.href);
+      var path = url.pathname.replace(/\/index\.html$/, '/');
+      var journal = /\/build-journal\.html$/.test(path) && /\/journal\//.test(here);
+      if ((!url.hash && path === here) || journal) { a.setAttribute('aria-current', 'page'); }
+    });
   }
 
   if (toggle) {
@@ -84,15 +112,17 @@
     });
   });
   document.addEventListener('click', function (event) {
-    if (!event.target.closest || !event.target.closest('.has-sub')) {
+    if (!event.target.closest || (!event.target.closest('.has-sub') && !event.target.closest('.nav-toggle'))) {
       closeSubs(null);
     }
   });
 
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
+      var wasOpen = header && header.classList.contains('nav-open');
       setNav(false);
       closeSubs(null);
+      if (wasOpen && toggle) { toggle.focus(); }
     }
   });
 
