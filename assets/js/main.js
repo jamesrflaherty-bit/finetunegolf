@@ -430,6 +430,39 @@
     return estText && estInclude && estInclude.checked ? estText : '';
   }
 
+  /* Build Your Set hand-off: shown only after "Request a build consultation" (?build=1) when a build is
+     waiting in sessionStorage. The build is decoded from its share code and checked against the current
+     catalog, then its text is rebuilt at today's prices; nothing stored is trusted as-is. Nothing is sent
+     unless the visitor ticks the (unchecked) box. Independent of the Lab and estimate notices. */
+  var buildNotice = document.getElementById('build-notice');
+  var buildInclude = document.getElementById('build-include');
+  var buildText = '';
+  if (buildNotice && buildInclude && params.get('build') === '1' && window.FTGBuild && window.FTGCatalog) {
+    try {
+      var buildStored = JSON.parse(window.sessionStorage.getItem('ftg-build') || 'null');
+      if (buildStored && typeof buildStored.link === 'string') {
+        var decoded = window.FTGBuild.decode(buildStored.link, window.FTGCatalog);
+        if (decoded.sel) {
+          decoded.sel.notes = typeof buildStored.notes === 'string' ? buildStored.notes.slice(0, 600) : '';
+          var buildCheck = window.FTGCompat.check(decoded.sel, window.FTGCatalog);
+          if (!buildCheck.items.some(function (i) { return i.level === 'incompatible'; })) {
+            buildText = window.FTGBuild.toText(decoded.sel, window.FTGCatalog, { stale: decoded.stale });
+          }
+        }
+      }
+    } catch (e) {
+      buildText = '';
+    }
+    if (buildText) {
+      buildInclude.checked = false;
+      document.getElementById('build-preview-text').textContent = buildText;
+      buildNotice.hidden = false;
+    }
+  }
+  function buildToSend() {
+    return buildText && buildInclude && buildInclude.checked ? buildText : '';
+  }
+
   function checkField(input) {
     if (input.type === 'checkbox') {
       return input.checked ? '' : 'Please tick this box so we can reply to you.';
@@ -512,6 +545,9 @@
     if (data.estimate) {
       body.push('', 'Service estimate:', data.estimate);
     }
+    if (data.build) {
+      body.push('', 'Build Your Set:', data.build);
+    }
     body = body.join('\n');
 
     return 'mailto:' + CONFIG.contactEmail +
@@ -555,6 +591,7 @@
       : data.service;
     data.labReport = labReportToSend();
     data.estimate = estimateToSend();
+    data.build = buildToSend();
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
@@ -576,6 +613,9 @@
       }
       if (data.estimate) {
         payload['Estimate'] = data.estimate;
+      }
+      if (data.build) {
+        payload['Build Your Set'] = data.build;
       }
 
       fetch('https://api.web3forms.com/submit', {
