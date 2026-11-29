@@ -1615,3 +1615,28 @@ body.lab-showing-results .lab-hero{padding-bottom:12px}
   .nav-tools a{min-height:62px;padding-top:10px;padding-bottom:9px}
   .nav-actions{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 }
+
+/* ======================================================================
+   Final audit, Q2 (2026-11-29): small mobile comfort refinements.
+   CSS only; no layout or design-system change on desktop.
+   ====================================================================== */
+/* Paragraphs avoid leaving one word alone on their last line (ignored where unsupported). */
+p{text-wrap:pretty}
+/* Touch screens: small text links get a 44px tap height. Inline-block with equal negative
+   margins grows the hit area without moving anything. Footer rows become 45px apart. */
+@media (max-width:900px),(pointer:coarse){
+  .breadcrumb a,.info-list a,.area-list a{display:inline-block;padding:12px 0;margin:-12px 0}
+  .site-footer ul{gap:0}
+  .site-footer ul a{display:inline-block;padding:9px 0}
+}
+/* Tablets: Jeff and James sit side by side, as on desktop, instead of two full-screen videos. */
+@media (min-width:641px) and (max-width:900px){
+  .grid-2:has(> .bio){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Build Your Set on phones: explanations read at body size; fine print stays smaller. */
+@media (max-width:640px){
+  .cfg-hint,.cfg-facts,.cfg-hero-note{font-size:1rem}
+  .cfg-small{font-size:.9rem}
+}
+/* Performance Lab at a glance, phones and tablets: labels line up across the row when a value wraps. Desktop keeps its centred strip. */
+@media (max-width:900px){.lab-glance .cell{justify-content:flex-start}}
