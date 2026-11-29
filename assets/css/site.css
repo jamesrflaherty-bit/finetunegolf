@@ -646,18 +646,21 @@ button[type="submit"][aria-busy="true"]{opacity:.7;cursor:progress}
 /* Bench: full-bleed photograph between the heading and the step strip */
 .bench-band .section-head{margin-bottom:clamp(32px,4vw,56px)}
 .bench-band .section-head .link-arrow{display:flex;margin-top:14px}
-.bench-bleed{margin:0;border-radius:0;height:clamp(340px,52vw,780px)}
+/* Capped at 1440 like the team photo, so wide screens never enlarge or over-crop the bench. */
+.bench-bleed{margin:0 auto;max-width:1440px;border-radius:0;height:clamp(340px,52vw,749px)}
 .bench-bleed img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:0}
 .bench-band .strip{margin-top:clamp(40px,5vw,72px);padding-top:4px}
 
 /* People: full-bleed photograph, a white plate set over its lower edge */
 .people-band{background:var(--steel-100);padding-bottom:var(--section)}
-.people-bleed{margin:0;border-radius:0;height:clamp(380px,56vw,820px)}
-.people-bleed img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:0}
-.plate{position:relative;z-index:1;max-width:600px;margin-top:clamp(-220px,-14vw,-96px);background:var(--white);border:var(--rule);padding:clamp(24px,3vw,40px)}
+/* The team photo shows whole (its own 3:2) from tablet up, capped at its file width so it is never enlarged. */
+.people-bleed{margin:0 auto;border-radius:0;max-width:1440px;aspect-ratio:3/2}
+.people-bleed img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:0}
+.plate{position:relative;z-index:1;max-width:600px;margin-top:clamp(-52px,-3.5vw,-28px);background:var(--white);border:var(--rule);padding:clamp(24px,3vw,40px)}
 .plate h2{font-size:clamp(2.2rem,4vw,3.4rem)}
 .plate .creds{margin-top:22px}
-@media (max-width:640px){.plate{margin-top:-48px}}
+/* Phones: a portrait crop that keeps all three people head to toe; the plate meets the green below their shoes. */
+@media (max-width:640px){.people-bleed{aspect-ratio:auto;height:clamp(360px,100vw,460px)}.people-bleed img{object-position:50% 50%}.plate{margin-top:-22px}}
 
 /* One dark field: the visit band and the footer go back to steel */
 .visit{background:var(--steel-100);color:var(--ink);border-top:var(--rule)}
@@ -734,7 +737,7 @@ dl.glossary>div{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,1fr);
 @media (min-width:901px) and (max-height:860px){.hero-head{width:min(33vw,60svh)}}
 @media (min-width:901px){.hero-head{right:calc(var(--gutter) * -1 + 3.5vw)}}
 section.craft-feature{display:block}
-.craft-dealer{width:200px;height:auto}
+.craft-dealer,.craft-stage .craft-dealer{width:200px;height:auto}
 .ticket dl div{padding-bottom:6px}
 .strip li{padding-bottom:6px}
 /* Services: index of services, the price board, the spec sheet */
@@ -967,8 +970,11 @@ h1 em,h2 em{color:var(--green-800)}
 .page-hero .btn-outline-light:hover{background:var(--green-900);color:var(--white)}
 @media (max-width:900px){
   .page-hero-grid{grid-template-columns:1fr}
-  .page-hero-photo{aspect-ratio:16/10;max-height:none}
+  /* Most hero photos are portrait: a near-square frame keeps the subject instead of a thin strip. */
+  .page-hero-photo{aspect-ratio:5/4;max-height:none}
+  .page-hero-photo.wide{aspect-ratio:16/10}
 }
+@media (max-width:640px){.page-hero-photo{aspect-ratio:1/1}.page-hero-photo.wide{aspect-ratio:16/10}}
 @media (prefers-reduced-motion:no-preference){
   .js .page-hero-copy>*{animation:settle .8s var(--ease-out) both}
   .js .page-hero-photo img{animation:photo-in 1.2s var(--ease-out) .1s both}
@@ -1403,7 +1409,7 @@ body.lab-showing-results .lab-hero{padding-bottom:12px}
 .jnl-links span{color:var(--ink-2);font-size:.95rem}
 .jnl-links a:hover b{text-decoration:underline;text-underline-offset:4px}
 .jnl-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;color:var(--ink);text-decoration:none;border-top:2px solid var(--green-900);padding-top:clamp(28px,4vw,48px)}
-.jnl-feature .mill{display:block;aspect-ratio:4/3}
+.jnl-feature .mill{display:block;aspect-ratio:1/1}
 .jnl-feature .mill img{height:100%;object-fit:cover}
 .jnl-feature h2{margin-bottom:16px}
 .jnl-feature-sum{display:block;color:var(--ink-2);font-size:1.12rem;line-height:1.5;max-width:44ch}
