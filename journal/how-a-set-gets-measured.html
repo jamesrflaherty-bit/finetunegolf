@@ -23,7 +23,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css?v=625b5e1c38d4">
+  <link rel="stylesheet" href="../assets/css/site.css?v=a72db5d05785">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -95,16 +95,27 @@
           <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="about-menu" aria-label="Show about pages"></button>
           <ul class="sub-menu" id="about-menu">
             <li><a href="../about.html">Jeff &amp; James</a></li>
-            <li><a href="../craft.html">Club building &amp; KZG</a></li>
+            <li class="sub-dup"><a href="../craft.html">Club building &amp; KZG</a></li>
             <li><a href="../expert-notes.html">Expert notes</a></li>
-            <li><a href="../build-journal.html">Build Journal</a></li>
-            <li><a href="../build-your-set.html">Build your set</a></li>
+            <li class="sub-dup"><a href="../build-journal.html">Build Journal</a></li>
+            <li class="sub-dup"><a href="../build-your-set.html">Build your set</a></li>
           </ul>
         </li>
         <li><a href="../contact.html">Contact</a></li>
       </ul>
-      <a class="nav-phone" href="tel:+13307152282">(330) 715-2282</a>
-      <a class="btn btn-gold nav-cta" href="../contact.html?service=custom-fitting#booking">Book a fitting</a>
+      <div class="nav-tools">
+        <p class="nav-label" id="nav-tools-label">Plan before your visit</p>
+        <ul aria-labelledby="nav-tools-label">
+          <li><a href="../performance-lab.html"><b>Performance Lab</b><span>A pre-fitting report</span></a></li>
+          <li><a href="../services.html#estimator"><b>Service estimator</b><span>Labor from the price board</span></a></li>
+          <li><a href="../build-your-set.html"><b>Build your set</b><span>The TiC6 driver, priced by part</span></a></li>
+          <li><a href="../build-journal.html"><b>Build Journal</b><span>Work from our bench</span></a></li>
+        </ul>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-phone" href="tel:+13307152282">(330) 715-2282</a>
+        <a class="btn btn-gold nav-cta" href="../contact.html?service=custom-fitting#booking">Book a fitting</a>
+      </div>
     </nav>
   </div>
 </header>
@@ -266,6 +277,6 @@
   <a href="../contact.html?service=custom-fitting#booking">Book fitting</a>
 </nav>
 
-<script src="../assets/js/main.js?v=ece54853dfa3" defer></script>
+<script src="../assets/js/main.js?v=db679eecb39a" defer></script>
 </body>
 </html>
