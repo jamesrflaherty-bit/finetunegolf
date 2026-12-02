@@ -1660,3 +1660,70 @@ p{text-wrap:pretty}
 .footer-bottom a,.social a,.toc a,#pricing .section-head p>a{display:inline-flex;align-items:center;min-height:44px}
 .toc{gap:0}
 .titleblock .cell b a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:inherit;text-decoration-color:var(--steel-300);text-underline-offset:4px}
+
+/* ======================================================================
+   Mobile spacing (2026-12-02): less blank space on phones and tablets.
+   Everything sits inside max-width:1023px, so 1024px and wider are untouched.
+   Each fluid value keeps its desktop "vw" and maximum; only the phone minimum
+   drops, onto one scale: s 16 · m 24 · l 32 · xl 40 · 2xl 48.
+   ====================================================================== */
+:root{--space-s:16px;--space-m:24px;--space-l:32px;--space-xl:40px;--space-2xl:48px}
+@media (max-width:1023px){
+  /* Sections: 51px at 375, 52px at 414, 63px at 768 (was 72px at all three) */
+  :root{--section:clamp(var(--space-2xl),40px + 3vw,72px)}
+  .section-head{margin-bottom:clamp(var(--space-l),6vw,80px)}
+  .cta-band{padding:clamp(var(--space-2xl),9vw,128px) 0}
+  .site-footer{padding-top:clamp(var(--space-2xl),8vw,112px);padding-bottom:calc(58px + env(safe-area-inset-bottom) + var(--space-m))}
+  .footer-word{margin-bottom:clamp(var(--space-m),5vw,72px)}
+  .footer-bottom{margin-top:var(--space-l)}
+  .strip,.diff-strip,.apart{margin-top:clamp(var(--space-l),7vw,96px)}
+  .dropoff-box{margin-top:var(--space-l)}
+  .bench-band .strip,.visit-grid{margin-top:clamp(var(--space-m),5vw,72px)}
+  .bench-intro{margin-bottom:clamp(var(--space-m),5vw,72px)}
+  .reviews-row{margin-top:clamp(var(--space-l),6vw,80px)}
+  .price-board{row-gap:clamp(var(--space-l),6vw,80px)}
+  .price-grid{row-gap:clamp(var(--space-l),5vw,72px)}
+  /* Two-column layouts that stack on phones: the gap between the stacked parts */
+  .grass,.fit-top,.timeline-wrap,.loft-feature{row-gap:clamp(var(--space-l),7vw,120px)}
+  .bench-grid,.board,.craft-feature-grid,.sheet-feature,.jnl-intro-grid,.jnl-related-grid{row-gap:clamp(var(--space-l),6vw,96px)}
+  .page-hero{padding:clamp(var(--space-l),6vw,88px) 0 clamp(var(--space-xl),7vw,104px)}
+  .section-compact{padding:clamp(var(--space-xl),6vw,88px) 0}
+  .article{padding:clamp(var(--space-l),6vw,80px) 0}
+  .timeline li{padding-bottom:clamp(var(--space-l),5vw,64px)}
+  .jnl-record{margin-top:var(--space-l)}
+  .table-wrap{margin-top:var(--space-m)}
+  .team-grid{padding-bottom:clamp(var(--space-l),8vw,64px)}
+  .lab-section{padding-bottom:clamp(var(--space-2xl),8vw,112px)}
+  .notfound{min-height:0}
+}
+@media (max-width:900px){.section-head{gap:var(--space-s)}}
+
+/* ======================================================================
+   Champagne accent (2026-12-02). Used only for: the "Book a fitting" buttons,
+   the highlighted phrase in the homepage hero, prices on Repair & Prices and
+   the homepage cards, and keyboard focus rings on dark green.
+   Champagne text only ever sits on dark green; on light backgrounds the
+   darker --champagne-ink is used instead (5.4:1 or better).
+   ====================================================================== */
+:root{
+  --champagne:#DCC690;        /* accent on dark green backgrounds */
+  --champagne-hover:#E6D5A8;  /* button hover on dark backgrounds */
+  --champagne-ink:#7A6330;    /* champagne-toned text on white/light backgrounds */
+}
+/* 1. Book a fitting buttons (header, menu, hero, bands, About). Picked out by their booking link,
+   so "Text us", "Get a quote" and other buttons keep their dark green. */
+a.btn[href$="custom-fitting#booking"],a.btn-gold[href="#booking"]{background:var(--champagne);color:var(--green-950);border-color:var(--champagne-ink)}
+a.btn[href$="custom-fitting#booking"]:hover,a.btn-gold[href="#booking"]:hover{background:var(--champagne-hover);color:var(--green-950)}
+/* On dark green the button needs no darker edge */
+:is(.section-dark,.panel-dark,.dropoff-box) a.btn[href$="custom-fitting#booking"]{border-color:var(--champagne)}
+/* The phone bar's Book button */
+.mobile-bar a[href$="#booking"]{background:var(--champagne);color:var(--green-950)}
+.mobile-bar a[href$="#booking"]:active{background:var(--champagne-hover)}
+/* 2. The highlighted phrase in the homepage hero: "to your numbers." */
+.team-statement em{color:var(--champagne)}
+/* 3. Prices: homepage service cards, and the Repair & Prices board, list and facts strip */
+.svc .svc-price b,
+.board-list .amt:not(.amt-text),.repair-list .amt:not(.amt-text),
+.titleblock .cell.price b{color:var(--champagne-ink)}
+/* 4. Keyboard focus rings on dark green */
+.section-dark :focus-visible,.panel-dark :focus-visible,.dropoff-box :focus-visible,.mobile-bar :focus-visible{outline-color:var(--champagne)}
