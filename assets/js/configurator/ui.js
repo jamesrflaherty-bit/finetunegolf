@@ -236,7 +236,7 @@
   var figNote = h('p', { className: 'cfg-small' });
   var checkEl = h('div', { className: 'cfg-check' });
   var msgEl = h('p', { className: 'lab-status', role: 'status', 'aria-live': 'polite' });
-  var sendBtn = h('a', { className: 'btn btn-gold', href: 'contact.html?service=custom-build&build=1#booking', text: 'Request a build consultation', onclick: function (e) { handOff(e); } });
+  var sendBtn = h('a', { className: 'btn btn-gold', href: 'contact.html?service=custom-build&build=1#booking', text: 'Send this build', onclick: function (e) { handOff(e); } });
   function buildPanel() {
     panel.appendChild(h('h2', { className: 'cfg-sum-title', id: 'cfg-sum-title', text: 'Your build sheet' }));
     panel.appendChild(statusEl);

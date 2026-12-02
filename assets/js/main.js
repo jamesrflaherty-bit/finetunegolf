@@ -153,6 +153,19 @@
     millItems.forEach(function (el) { el.classList.add('is-milled'); });
   }
 
+  /* The KZG drawing draws its callout lines once, when it scrolls into view */
+  var drawItems = document.querySelectorAll('[data-draw]');
+  if ('IntersectionObserver' in window && !calm) {
+    var drawObserver = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-drawn'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.35 });
+    drawItems.forEach(function (el) { drawObserver.observe(el); });
+  } else {
+    drawItems.forEach(function (el) { el.classList.add('is-drawn'); });
+  }
+
   /* The service stamp lands once, just after the record it sits on has opened */
   document.querySelectorAll('.stamp-mark').forEach(function (stamp) {
     var host = stamp.closest('.mill');
@@ -287,6 +300,14 @@
     queueProgress();
   }
 
+  /* Repair & Prices: the estimator stays folded until asked for. A link to it (#estimator) or a shared estimate (#est=...) opens it. */
+  var estFold = document.querySelector('[data-est-fold]');
+  if (estFold) {
+    var openEst = function () { if (/^#est(imator$|=)/.test(location.hash)) { estFold.open = true; } };
+    openEst();
+    window.addEventListener('hashchange', openEst);
+  }
+
   /* Lightbox: links marked data-lightbox open a native dialog. Without JS the link plays the file directly. */
   document.querySelectorAll('[data-lightbox]').forEach(function (trigger) {
     var dialog = document.getElementById(trigger.getAttribute('data-lightbox'));
@@ -393,7 +414,7 @@
   var select = form.elements.namedItem('service');
   var status = form.querySelector('.form-status');
   var submitBtn = form.querySelector('button[type="submit"]');
-  var buttonLabel = submitBtn ? submitBtn.textContent : 'Send request';
+  var buttonLabel = submitBtn ? submitBtn.textContent : 'Send';
   var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   /* Pre-fill from links such as contact.html?service=reshaft */
@@ -431,7 +452,7 @@
     return labText && labInclude && labInclude.checked ? labText : '';
   }
 
-  /* Service Estimator hand-off: shown only after "Request a service appointment" (?estimate=1) when a valid
+  /* Service Estimator hand-off: shown only after "Send this estimate" (?estimate=1) when a valid
      estimate is waiting in sessionStorage. The text is rebuilt from the stored selections at current prices.
      Nothing is sent unless the visitor ticks the (unchecked) box. Independent of the Lab notice above. */
   var estNotice = document.getElementById('est-notice');
@@ -460,7 +481,7 @@
     return estText && estInclude && estInclude.checked ? estText : '';
   }
 
-  /* Build Your Set hand-off: shown only after "Request a build consultation" (?build=1) when a build is
+  /* Build Your Set hand-off: shown only after "Send this build" (?build=1) when a build is
      waiting in sessionStorage. The build is decoded from its share code and checked against the current
      catalog, then its text is rebuilt at today's prices; nothing stored is trusted as-is. Nothing is sent
      unless the visitor ticks the (unchecked) box. Independent of the Lab and estimate notices. */
