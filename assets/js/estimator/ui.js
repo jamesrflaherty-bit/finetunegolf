@@ -147,7 +147,7 @@
   var linesEl = h('div', { className: 'est-lines' });
   var blocksEl = h('div', { className: 'est-blocks' });
   var status = h('p', { className: 'lab-status', role: 'status', 'aria-live': 'polite' });
-  var request = h('a', { className: 'btn btn-gold', href: 'contact.html#booking', text: 'Request a service appointment', onclick: function (e) { if (missing()) { e.preventDefault(); return; } handOff(); } });
+  var request = h('a', { className: 'btn btn-gold', href: 'contact.html#booking', text: 'Send this estimate', onclick: function (e) { if (missing()) { e.preventDefault(); return; } handOff(); } });
   var actions = h('div', { className: 'lab-actions est-actions' }, [
     h('div', { className: 'btn-row' }, [
       request,
