@@ -300,14 +300,6 @@
     queueProgress();
   }
 
-  /* Repair & Prices: the estimator stays folded until asked for. A link to it (#estimator) or a shared estimate (#est=...) opens it. */
-  var estFold = document.querySelector('[data-est-fold]');
-  if (estFold) {
-    var openEst = function () { if (/^#est(imator$|=)/.test(location.hash)) { estFold.open = true; } };
-    openEst();
-    window.addEventListener('hashchange', openEst);
-  }
-
   /* Lightbox: links marked data-lightbox open a native dialog. Without JS the link plays the file directly. */
   document.querySelectorAll('[data-lightbox]').forEach(function (trigger) {
     var dialog = document.getElementById(trigger.getAttribute('data-lightbox'));
@@ -452,68 +444,6 @@
     return labText && labInclude && labInclude.checked ? labText : '';
   }
 
-  /* Service Estimator hand-off: shown only after "Send this estimate" (?estimate=1) when a valid
-     estimate is waiting in sessionStorage. The text is rebuilt from the stored selections at current prices.
-     Nothing is sent unless the visitor ticks the (unchecked) box. Independent of the Lab notice above. */
-  var estNotice = document.getElementById('est-notice');
-  var estInclude = document.getElementById('est-include');
-  var estText = '';
-  if (estNotice && estInclude && params.get('estimate') === '1' && window.FTGEstimate) {
-    try {
-      var Est = window.FTGEstimate;
-      var estStored = JSON.parse(window.sessionStorage.getItem('ftg-estimate') || 'null');
-      if (estStored && typeof estStored.version === 'string' && Est.validate(estStored.selections).ok) {
-        var estResult = Est.estimate(estStored.selections);
-        if (!estResult.isEmpty) {
-          estText = Est.toText(estResult, { stale: estStored.version !== Est.PRICING_VERSION });
-        }
-      }
-    } catch (e) {
-      estText = '';
-    }
-    if (estText) {
-      estInclude.checked = false;
-      document.getElementById('est-preview-text').textContent = estText;
-      estNotice.hidden = false;
-    }
-  }
-  function estimateToSend() {
-    return estText && estInclude && estInclude.checked ? estText : '';
-  }
-
-  /* Build Your Set hand-off: shown only after "Send this build" (?build=1) when a build is
-     waiting in sessionStorage. The build is decoded from its share code and checked against the current
-     catalog, then its text is rebuilt at today's prices; nothing stored is trusted as-is. Nothing is sent
-     unless the visitor ticks the (unchecked) box. Independent of the Lab and estimate notices. */
-  var buildNotice = document.getElementById('build-notice');
-  var buildInclude = document.getElementById('build-include');
-  var buildText = '';
-  if (buildNotice && buildInclude && params.get('build') === '1' && window.FTGBuild && window.FTGCatalog) {
-    try {
-      var buildStored = JSON.parse(window.sessionStorage.getItem('ftg-build') || 'null');
-      if (buildStored && typeof buildStored.link === 'string') {
-        var decoded = window.FTGBuild.decode(buildStored.link, window.FTGCatalog);
-        if (decoded.sel) {
-          decoded.sel.notes = typeof buildStored.notes === 'string' ? buildStored.notes.slice(0, 600) : '';
-          var buildCheck = window.FTGCompat.check(decoded.sel, window.FTGCatalog);
-          if (!buildCheck.items.some(function (i) { return i.level === 'incompatible'; })) {
-            buildText = window.FTGBuild.toText(decoded.sel, window.FTGCatalog, { stale: decoded.stale });
-          }
-        }
-      }
-    } catch (e) {
-      buildText = '';
-    }
-    if (buildText) {
-      buildInclude.checked = false;
-      document.getElementById('build-preview-text').textContent = buildText;
-      buildNotice.hidden = false;
-    }
-  }
-  function buildToSend() {
-    return buildText && buildInclude && buildInclude.checked ? buildText : '';
-  }
-
   function checkField(input) {
     if (input.type === 'checkbox') {
       return input.checked ? '' : 'Please tick this box so we can reply to you.';
@@ -593,12 +523,6 @@
     if (data.labReport) {
       body.push('', 'Performance Lab report:', data.labReport);
     }
-    if (data.estimate) {
-      body.push('', 'Service estimate:', data.estimate);
-    }
-    if (data.build) {
-      body.push('', 'Build Your Set:', data.build);
-    }
     body = body.join('\n');
 
     return 'mailto:' + CONFIG.contactEmail +
@@ -641,8 +565,6 @@
       ? select.options[select.selectedIndex].text
       : data.service;
     data.labReport = labReportToSend();
-    data.estimate = estimateToSend();
-    data.build = buildToSend();
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
@@ -661,12 +583,6 @@
       };
       if (data.labReport) {
         payload['Performance Lab'] = data.labReport;
-      }
-      if (data.estimate) {
-        payload['Estimate'] = data.estimate;
-      }
-      if (data.build) {
-        payload['Build Your Set'] = data.build;
       }
 
       fetch('https://api.web3forms.com/submit', {
