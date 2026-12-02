@@ -1727,3 +1727,31 @@ a.btn[href$="custom-fitting#booking"]:hover,a.btn-gold[href="#booking"]:hover{ba
 .titleblock .cell.price b{color:var(--champagne-ink)}
 /* 4. Keyboard focus rings on dark green */
 .section-dark :focus-visible,.panel-dark :focus-visible,.dropoff-box :focus-visible,.mobile-bar :focus-visible{outline-color:var(--champagne)}
+
+/* ======================================================================
+   Service menu on Repair & Prices (2026-12-02): two assembly packages as
+   cards, everything else as compact rows. Built from the existing price
+   card, price board and board-list styles; prices in --champagne-ink.
+   ====================================================================== */
+.service-menu>.pb-group{margin-bottom:clamp(var(--space-2xl),6vw,80px)}
+.service-menu .pb-group h3{margin-bottom:6px}
+.menu-note{margin:0 0 18px;font-size:.98rem;color:var(--steel-700)}
+/* The two packages */
+.menu-package h4{margin-bottom:14px;font-size:clamp(1.5rem,2.2vw,1.9rem)}
+.pkg-price{margin:0;color:var(--steel-700)}
+.pkg-price b{font:400 clamp(2.2rem,3.4vw,3rem)/1 var(--font-stamp);font-variant-numeric:tabular-nums lining-nums;color:var(--champagne-ink)}
+.pkg-price span{white-space:nowrap}
+.pkg-reshaft{margin:10px 0 0;font-weight:600;color:var(--ink)}
+.pkg-reshaft b{color:var(--champagne-ink)}
+.pkg-list{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:var(--rule)}
+.pkg-list li{position:relative;padding:5px 0 5px 20px;color:var(--ink-2)}
+.pkg-list li::before{content:"";position:absolute;left:2px;top:1.05em;width:8px;height:2px;background:var(--green-800)}
+/* Compact rows: the number large, its unit small */
+.menu-rows li{padding:14px 0}
+.board-list.menu-rows .amt:not(.amt-text){font:600 .95rem/1.2 var(--font-body);color:var(--steel-700);white-space:nowrap}
+.board-list.menu-rows .amt b{font:400 clamp(1.8rem,2.6vw,2.3rem)/1 var(--font-stamp);font-variant-numeric:tabular-nums lining-nums;color:var(--champagne-ink)}
+/* Rows with two prices drop under their label when the column is narrow */
+.service-menu .price-board>.pb-group{container-type:inline-size}
+@container (max-width:520px){.menu-rows li.duo{grid-template-columns:minmax(0,1fr);gap:6px}.menu-rows li.duo .amt{text-align:left}}
+.menu-other{margin:28px 0 0;padding-top:18px;border-top:var(--rule);color:var(--ink-2)}
+.menu-other b{color:var(--ink)}
