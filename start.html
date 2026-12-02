@@ -23,10 +23,10 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#0a2016">
-  <link rel="preload" as="image" imagesrcset="assets/img/team-800.webp 800w, assets/img/team-1200.webp 1200w" imagesizes="(min-width: 600px) 600px, 100vw" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/img/team-800.webp 800w, assets/img/team-1200.webp 1200w" imagesizes="(min-width: 600px) 544px, 100vw" fetchpriority="high">
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=6e0fc9569bdf">
+  <link rel="stylesheet" href="assets/css/site.css?v=8421db8d67b1">
   <style>
     /* This page only: one column, thumb-sized buttons, no menu, no scripts. */
     .start{min-height:100svh;background:var(--green-950);color:var(--on-green)}
@@ -36,6 +36,8 @@
     .start-top .brand-sub{color:var(--on-green-2)}
     .start-photo{margin:0}
     .start-photo img{display:block;width:100%;height:auto;aspect-ratio:1600/930;object-fit:cover;object-position:50% 64%}
+    /* Wider screens: the photo matches the column instead of stretching edge to edge */
+    @media (min-width:600px){.start-photo{max-width:34rem;margin:16px auto 0;padding:0 var(--gutter)}.start-photo img{border-radius:var(--radius)}.start-top{max-width:34rem;margin:0 auto}}
     .start-body{max-width:34rem;margin:0 auto;padding:22px var(--gutter) 36px}
     .start h1{color:var(--white);font-size:clamp(2.1rem,9.6vw,2.8rem);line-height:1.02;letter-spacing:-.03em}
     .start-sub{margin-top:10px;font-size:1.05rem;color:var(--on-green-2)}
@@ -78,7 +80,7 @@
 </header>
 <main id="main">
   <figure class="start-photo">
-    <img src="assets/img/team-800.webp" srcset="assets/img/team-800.webp 800w, assets/img/team-1200.webp 1200w" sizes="(min-width: 600px) 600px, 100vw" width="1600" height="1066" fetchpriority="high" decoding="async" alt="Jeff Jr. with Jeff Sr. and James Flaherty of Fine Tune Golf on the putting green">
+    <img src="assets/img/team-800.webp" srcset="assets/img/team-800.webp 800w, assets/img/team-1200.webp 1200w" sizes="(min-width: 600px) 544px, 100vw" width="1600" height="1066" fetchpriority="high" decoding="async" alt="Jeff Jr. with Jeff Sr. and James Flaherty of Fine Tune Golf on the putting green">
   </figure>
   <div class="start-body">
     <h1>Your clubs, built to your numbers.</h1>
