@@ -81,6 +81,13 @@
     });
   }
 
+  /* A tap on the dim overlay below the open menu closes it (the overlay is the header's ::after layer, so the tap lands on the header itself). */
+  if (header) {
+    header.addEventListener('click', function (event) {
+      if (event.target === header && header.classList.contains('nav-open')) { setNav(false); }
+    });
+  }
+
   if (nav) {
     nav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
@@ -115,6 +122,16 @@
     if (!event.target.closest || (!event.target.closest('.has-sub') && !event.target.closest('.nav-toggle'))) {
       closeSubs(null);
     }
+  });
+
+  /* While the menu is open, Tab and Shift+Tab loop through the header (logo, close button, menu links and buttons) instead of leaving it. */
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Tab' || !header || !header.classList.contains('nav-open')) { return; }
+    var items = Array.prototype.filter.call(header.querySelectorAll('a[href], button'), function (el) { return el.offsetWidth || el.offsetHeight; });
+    if (!items.length) { return; }
+    var first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !header.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && (document.activeElement === last || !header.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
   });
 
   document.addEventListener('keydown', function (event) {
