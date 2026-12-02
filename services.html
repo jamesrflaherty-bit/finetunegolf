@@ -12,13 +12,14 @@
       if (h === '#fitting') { to = 'fitting.html'; h = ''; }
       else if (h === '#building') { to = 'craft.html'; h = ''; }
       else if (h === '#what-we-do' || h === '#repair') { h = ''; }
+      else if (h === '#estimator' || /^#est=/.test(h)) { h = '#pricing'; } /* the estimator was removed; land on the price board */
       location.replace(to + location.search + h);
     })();
   </script>
   <meta http-equiv="refresh" content="0; url=repair.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="stylesheet" href="assets/css/site.css?v=9df3c19813c9">
+  <link rel="stylesheet" href="assets/css/site.css?v=6e0fc9569bdf">
 </head>
 <body>
 <main id="main" class="section">
