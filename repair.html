@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=9df3c19813c9">
+  <link rel="stylesheet" href="assets/css/site.css?v=6e0fc9569bdf">
   <meta property="og:image" content="https://finetunegolf.net/assets/img/og/og-repair.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -165,11 +165,12 @@
   </div>
 
   <section class="section section-white" id="pricing" aria-labelledby="pricing-title">
+    <span id="estimator"></span><!-- old links to the removed estimator land on the price board -->
     <div class="container">
       <div class="section-head">
         <h2 id="pricing-title">The price board</h2>
         <p>Regrips start at $5 per club, steel reshafts are $30 and loft and lie adjustments are $7 per club. Prices are labor only; grips, shafts, adapters and other parts are extra. All services are by appointment.</p>
-        <p><a href="#estimator">Or build your own estimate</a></p>
+        <p><a href="contact.html?service=club-repair#booking">Or get a quote</a></p>
       </div>
 
       <div class="price-board">
@@ -275,18 +276,16 @@
     </div>
   </section>
 
-  <section class="section est-section" id="estimator" aria-labelledby="est-title">
+  <section class="section section-alt" id="quote" aria-labelledby="quote-title">
     <div class="container">
       <div class="section-head">
-        <h2 id="est-title">Build an estimate</h2>
-        <p>Pick the work you have in mind and see the labor worked out from the price board above. It is a preliminary estimate: we look at your clubs and confirm every price with you before any work starts.</p>
+        <h2 id="quote-title">Get a quote</h2>
+        <p>Tell us what your clubs need. We look at your clubs and confirm every price with you before any work starts.</p>
       </div>
-      <details class="est-fold" data-est-fold>
-        <summary class="btn btn-outline">Open the estimator</summary>
-      <div class="est" data-estimator>
-        <noscript><p>The estimator needs JavaScript. Every price is on the board above, or call or text <a href="tel:+13307152282"><span class="mono">(330) 715-2282</span></a>.</p></noscript>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="contact.html?service=club-repair#booking">Get a quote</a>
+        <a class="call-link" href="sms:+13307152282">or text <span class="mono">(330) 715-2282</span></a>
       </div>
-      </details>
     </div>
   </section>
 
@@ -399,8 +398,6 @@
         <p class="footer-label">Plan your visit</p>
         <ul>
           <li><a href="performance-lab.html">Performance Lab</a></li>
-          <li><a href="repair.html#estimator">Service estimator</a></li>
-          <li><a href="build-your-set.html">Build your set</a></li>
           <li><a href="build-journal.html">Build Journal</a></li>
           <li><a href="expert-notes.html">Expert notes</a></li>
         </ul>
@@ -441,9 +438,6 @@
   <a href="contact.html?service=custom-fitting#booking">Book a fitting</a>
 </nav>
 
-<script src="assets/js/main.js?v=0bcdd2d76aca" defer></script>
-<script src="assets/js/estimator/pricing.js?v=ad67aedccc2b" defer></script>
-<script src="assets/js/estimator/calc.js?v=315b2b52760d" defer></script>
-<script src="assets/js/estimator/ui.js?v=d9543b066878" defer></script>
+<script src="assets/js/main.js?v=754282477631" defer></script>
 </body>
 </html>
