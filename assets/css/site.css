@@ -1843,7 +1843,7 @@ a.btn[href$="custom-fitting#booking"]:hover,a.btn-gold[href="#booking"]:hover{ba
 @media (max-width:899px){
   .h-cards{grid-template-columns:minmax(0,1fr);gap:14px}
   .h-card{flex-direction:row;align-items:stretch}
-  .h-card img{width:112px;flex:none;aspect-ratio:auto;height:auto}
+  .h-card img{width:112px;flex:none;aspect-ratio:auto;height:auto;object-position:var(--focus-x,50%) 50%}
   .h-card>div{padding:16px 18px}
   .h-card p{font-size:.98rem}
   .h-card .link-arrow{padding-top:10px}
