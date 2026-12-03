@@ -1788,3 +1788,121 @@ a.btn[href$="custom-fitting#booking"]:hover,a.btn-gold[href="#booking"]:hover{ba
   /* Video play and sound buttons darken a little */
   .video-toggle:hover,.video-sound:not([aria-pressed="true"]):hover{background:rgba(10,32,22,.94)}
 }
+
+/* ======================================================================
+   Home page, "Clubhouse" (2026-12-03). Five short sections: hero, services,
+   reviews, about, visit and book. Tokens and rules: DESIGN.md.
+   ====================================================================== */
+:root{
+  --paper:#f6f3ec;
+  --section-tight:clamp(64px,8vw,112px);
+}
+.h-section{padding:var(--section-tight) 0;background:var(--white)}
+.h-paper{background:var(--paper)}
+.h-section h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.08}
+.h-section p{max-width:60ch}
+
+/* Hero: copy on green, the team photo full height beside it */
+.h-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--green-900);color:var(--on-green);min-height:min(78svh,720px)}
+.h-hero-copy{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(48px,7vw,104px) var(--gutter) clamp(48px,7vw,104px) max(var(--gutter),calc((100vw - var(--wrap))/2))}
+.h-eyebrow{font-size:.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--champagne)}
+.h-hero h1{font-size:clamp(2.2rem,3.6vw,3.6rem);line-height:1.06;color:var(--white);max-width:19ch}
+.h-proof{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:.98rem;color:var(--on-green-2)}
+.h-proof a{display:inline-flex;align-items:center;gap:10px;color:var(--on-green);text-decoration:none}
+.h-proof a:hover span{text-decoration:underline}
+.h-proof b{color:var(--white)}
+.h-proof .stars,.h-rating .stars{width:96px;height:19px;fill:var(--champagne);flex:none}
+.h-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.h-alt{color:var(--on-green-2)}
+.h-alt a{color:var(--white);font-weight:700}
+.h-hours{font-size:.94rem;color:var(--on-green-2);padding-top:18px;border-top:1px solid rgba(255,255,255,.16);max-width:46ch}
+.h-hero-photo{position:relative;margin:0;min-height:100%}
+.h-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.h-hero-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--green-900) 0,rgba(15,46,31,0) 18%);pointer-events:none}
+.h-hero :focus-visible{outline-color:var(--champagne)}
+@media (max-width:899px){
+  .h-hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .h-hero-photo{order:-1;aspect-ratio:16/9;min-height:0}
+  .h-hero h1{font-size:clamp(1.9rem,7.4vw,2.6rem)}
+  .h-eyebrow{font-size:.75rem;letter-spacing:.1em}
+  .h-proof{gap:4px 16px;font-size:.92rem}
+  .h-proof .stars{width:80px;height:16px}
+  .h-hero-photo::before{background:linear-gradient(0deg,var(--green-900) 0,rgba(15,46,31,0) 26%)}
+  .h-hero-copy{padding:20px var(--gutter) 40px;gap:16px}
+  .h-actions .btn{flex:1 1 100%}
+}
+
+/* Services: three cards, one sentence each. Photo on top on wide screens, a thumbnail on phones */
+.h-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(28px,4vw,48px);list-style:none}
+.h-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--steel-300);border-radius:4px;overflow:hidden}
+.h-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.h-card>div{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.h-card h3{margin-bottom:8px}
+.h-card p{color:var(--ink-2)}
+.h-card .link-arrow{margin-top:auto;padding-top:16px;align-self:flex-start}
+@media (max-width:899px){
+  .h-cards{grid-template-columns:minmax(0,1fr);gap:14px}
+  .h-card{flex-direction:row;align-items:stretch}
+  .h-card img{width:112px;flex:none;aspect-ratio:auto;height:auto}
+  .h-card>div{padding:16px 18px}
+  .h-card p{font-size:.98rem}
+  .h-card .link-arrow{padding-top:10px}
+}
+
+/* Reviews: complete quotes only, with the Google rating beside the heading */
+.h-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:20px;border-bottom:2px solid var(--green-900)}
+.h-rating{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--ink);text-decoration:none;min-height:44px}
+.h-rating .stars{fill:var(--champagne-ink)}
+.h-rating-more{font-weight:700;color:var(--green-800);text-decoration:underline;text-underline-offset:.22em}
+.h-quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,44px)}
+.h-quote blockquote{margin:0}
+.h-quote p{font:400 clamp(1.12rem,1.4vw,1.28rem)/1.45 var(--font-stamp);color:var(--ink)}
+.h-quote figcaption{margin-top:14px;font-size:.875rem;color:var(--steel-700)}
+.h-video{display:flex;align-items:center;gap:14px;margin-top:20px;padding:0;border:0;background:none;color:var(--green-800);font:700 .98rem/1.3 var(--font-body);text-align:left;cursor:pointer;min-height:44px}
+.h-video img{width:56px;height:100px;object-fit:cover;border-radius:4px;flex:none}
+.h-video span{text-decoration:underline;text-underline-offset:.22em}
+.h-video small{display:block;margin-top:4px;font-weight:500;color:var(--steel-700);text-decoration:none}
+.h-video:hover{color:var(--green-950)}
+@media (max-width:899px){.h-quotes{grid-template-columns:minmax(0,1fr)}}
+
+/* About */
+.h-about p{margin-top:16px;font-size:clamp(1.06rem,1.25vw,1.18rem);color:var(--ink-2)}
+.h-creds{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;list-style:none;color:var(--ink-2)}
+.h-creds b{font:400 1.2rem/1.2 var(--font-stamp);color:var(--green-900)}
+
+/* Visit and book: address, hours, call/text, the map, and the short form */
+.h-visit{background:var(--green-900);color:var(--on-green);padding:var(--section-tight) 0}
+.h-visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.h-visit h2{color:var(--white);font-size:clamp(1.9rem,3.2vw,2.8rem)}
+.h-address{margin-top:18px;font:400 clamp(1.4rem,2vw,1.75rem)/1.25 var(--font-stamp);color:var(--white)}
+.h-visit .h-hours{margin-top:14px;border-top:0;padding-top:0;font-size:1rem;color:var(--on-green)}
+.h-visit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.h-visit-actions .link-arrow{margin:0 0 0 8px;color:var(--white)}
+.h-visit :focus-visible{outline-color:var(--champagne)}
+.h-map{margin-top:28px;border-radius:4px;overflow:hidden;background:var(--green-950);aspect-ratio:5/3}
+.h-map iframe{display:block;width:100%;height:100%;border:0}
+.h-form{background:var(--white);color:var(--ink);border-radius:4px;padding:clamp(22px,3vw,36px)}
+.h-form h3{color:var(--green-900)}
+.h-form-note{margin:6px 0 20px;font-size:.94rem;color:var(--steel-700)}
+.h-form .form-grid{gap:16px}
+.h-form .field textarea{min-height:96px}
+.h-form .form-actions{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.h-form :focus-visible{outline-color:var(--green-700)}
+.h-form button[type="submit"]{background:var(--champagne);color:var(--green-950);border-color:var(--champagne-ink)}
+.h-form button[type="submit"]:hover{background:var(--champagne-hover)}
+@media (max-width:899px){
+  .h-visit-grid{grid-template-columns:minmax(0,1fr)}
+  .h-visit-actions .btn{flex:1 1 calc(50% - 6px)}
+  .h-visit-actions .link-arrow{margin:4px 0 0}
+}
+/* Lean footer (2026-12-03): three short columns, no wordmark. Phone bar: Call, Text, Book. */
+.footer-grid.footer-lean{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.footer-grid.footer-lean{grid-template-columns:minmax(0,1fr)}.footer-grid.footer-lean>div:last-child{grid-column:auto}}
+.footer-lean address{display:inline}
+.mobile-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr)}
+.mobile-bar a:nth-child(2){background:var(--green-900);color:var(--white)}
+/* Polish (2026-12-03): bigger tap areas for the hero call/text links and the consent box */
+.h-alt a{display:inline-block;padding:10px 2px}
+#booking-form .checkbox-row{align-items:center}
+#booking-form .checkbox-row input{width:24px;height:24px;margin:0;flex:none}
+#booking-form .checkbox-row label{font-weight:600;font-size:.95rem}

@@ -694,3 +694,16 @@
     frame.focus();
   });
 })();
+
+// Home page map: the Google embed (about 400 KB of scripts) loads only when the visit section is
+// about to scroll into view, not on page load. Without IntersectionObserver it loads right away.
+(function () {
+  var frame = document.querySelector('.h-map iframe[data-src]');
+  if (!frame) return;
+  function load() { frame.src = frame.getAttribute('data-src'); frame.removeAttribute('data-src'); }
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  var watch = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) { load(); watch.disconnect(); }
+  }, { rootMargin: '200px 0px' });
+  watch.observe(frame);
+})();
