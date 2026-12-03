@@ -26,7 +26,7 @@
   <link rel="preload" as="image" imagesrcset="assets/img/team-800.webp 800w, assets/img/team-1200.webp 1200w" imagesizes="(min-width: 600px) 544px, 100vw" fetchpriority="high">
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=553f0142864f">
+  <link rel="stylesheet" href="assets/css/site.css?v=c798e2ecde2b">
   <style>
     /* This page only: one column, thumb-sized buttons, no menu, no scripts. */
     .start{min-height:100svh;background:var(--green-950);color:var(--on-green)}
@@ -59,9 +59,9 @@
     .start-note{margin-top:6px;font-size:.92rem;color:var(--on-green-2)}
     .start-vids{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
     .start-vids li{position:relative}
-    .start-vids li::before{content:"";position:absolute;z-index:1;top:calc(50% - 46px);left:calc(50% - 20px);width:40px;height:40px;border-radius:50%;background:rgba(10,32,22,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/22px no-repeat;pointer-events:none}
     .start-vids a{display:block;color:var(--white);text-decoration:none;font-weight:600;font-size:.9rem;line-height:1.25}
-    .start-vids img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:var(--radius);background:var(--green-900)}
+    .start-vids video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:var(--radius);background:var(--green-900)}
+    .start-vids li>span{display:block;margin-top:8px;color:var(--white);font-weight:600;font-size:.9rem;line-height:1.25}
     .start-vids a>span{display:block;margin-top:8px}
     .start-vids small{display:block;margin-top:3px;font-weight:400;color:var(--on-green-2)}
     .start-ig{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;border:1.5px solid rgba(255,255,255,.55);border-radius:var(--radius);color:var(--white);font-weight:700;text-decoration:none}
@@ -99,16 +99,16 @@
     </figure>
     <section class="start-watch" aria-labelledby="watch-title">
       <h2 id="watch-title">Watch us work</h2>
-      <p class="start-note">Tap to play. Videos load only when you tap them.</p>
+      <p class="start-note">Tap a video to play it. Nothing loads until you do.</p>
       <ul class="start-vids">
-        <li><a href="assets/video/mike-quad-iron.mp4"><img src="assets/video/thumbs/mike-quad-iron-300.webp" width="300" height="534" loading="lazy" decoding="async" alt=""><span>Michael's <span class="kzg-chrome">KZG</span> Quad irons <small>6 sec · 3.4 MB</small></span></a></li>
-        <li><a href="assets/video/jeff-intro.mp4"><img src="assets/video/thumbs/jeff-intro-300.webp" width="300" height="534" loading="lazy" decoding="async" alt=""><span>Jeff's swing <small>24 sec · 4.7 MB</small></span></a></li>
-        <li><a href="assets/video/james-swing.mp4"><img src="assets/video/thumbs/james-swing-300.webp" width="300" height="436" loading="lazy" decoding="async" alt=""><span>James's swing <small>16 sec · 4.4 MB</small></span></a></li>
+        <li><video controls playsinline preload="none" poster="assets/video/thumbs/mike-quad-iron-300.webp" width="300" height="534" aria-label="Michael hitting the KZG Quad iron Jeff built for him"><source src="assets/video/mike-quad-iron.mp4" type="video/mp4"><a href="assets/video/mike-quad-iron.mp4">Play the video</a></video><span>Michael's <span class="kzg-chrome">KZG</span> Quad irons <small>6 sec · 3.4 MB</small></span></li>
+        <li><video controls playsinline preload="none" poster="assets/video/thumbs/jeff-intro-300.webp" width="300" height="534" aria-label="Video of Jeff's golf swing"><source src="assets/video/jeff-intro.mp4" type="video/mp4"><a href="assets/video/jeff-intro.mp4">Play the video</a></video><span>Jeff's swing <small>24 sec · 4.7 MB</small></span></li>
+        <li><video controls playsinline preload="none" poster="assets/video/thumbs/james-swing-300.webp" width="300" height="436" aria-label="Video of James's golf swing"><source src="assets/video/james-swing.mp4" type="video/mp4"><a href="assets/video/james-swing.mp4">Play the video</a></video><span>James's swing <small>16 sec · 4.4 MB</small></span></li>
       </ul>
       <a class="start-ig" href="https://www.instagram.com/finetunegolf/" target="_blank" rel="noopener">More on Instagram @finetunegolf</a>
     </section>
     <div class="start-visit">
-      <p><b>130 Reimer Rd, Wadsworth, OH 44281</b><br>Friday to Monday, 11 AM to 4:30 PM. Fittings by appointment.<br>Call or text <a href="tel:+13307152282" style="color:var(--white)"><span class="mono">(330) 715-2282</span></a></p>
+      <p><b>130 Reimer Rd, Wadsworth, OH 44281</b><br>Open Friday–Monday, 11–4:30. Appointments recommended.<br>Call or text <a href="tel:+13307152282" style="color:var(--white)"><span class="mono">(330) 715-2282</span></a></p>
       <p class="start-links">
         <a href="https://www.google.com/maps/dir/?api=1&amp;destination=130+Reimer+Rd%2C+Wadsworth%2C+OH+44281" target="_blank" rel="noopener">Get directions</a>
         <a href="index.html">Full website</a>
