@@ -1848,6 +1848,11 @@ a.btn[href$="custom-fitting#booking"]:hover,a.btn-gold[href="#booking"]:hover{ba
   .h-card p{font-size:.98rem}
   .h-card .link-arrow{padding-top:10px}
 }
+/* Phones (up to 768px): slightly taller cards and a wider photo, so the crop is less tight (2026-12-03) */
+@media (max-width:768px){
+  .h-card img{width:clamp(112px,36%,136px)}
+  .h-card>div{padding:24px 18px}
+}
 
 /* Reviews: complete quotes only, with the Google rating beside the heading */
 .h-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:20px;border-bottom:2px solid var(--green-900)}
