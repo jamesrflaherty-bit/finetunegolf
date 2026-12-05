@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://finetunegolf.net/golf-club-regripping-wadsworth-oh.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -57,7 +57,7 @@
   </url>
   <url>
     <loc>https://finetunegolf.net/expert-notes.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -70,6 +70,12 @@
   <url>
     <loc>https://finetunegolf.net/journal/how-a-set-gets-measured.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://finetunegolf.net/journal/how-much-does-it-cost-to-regrip-golf-clubs.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
