@@ -695,15 +695,21 @@
   });
 })();
 
-// Home page map: the Google embed (about 400 KB of scripts) loads only when the visit section is
-// about to scroll into view, not on page load. Without IntersectionObserver it loads right away.
+// Home page map: like the contact page, nothing loads from Google (and Google sets no cookies)
+// until the visitor presses "Show the map".
 (function () {
-  var frame = document.querySelector('.h-map iframe[data-src]');
-  if (!frame) return;
-  function load() { frame.src = frame.getAttribute('data-src'); frame.removeAttribute('data-src'); }
-  if (!('IntersectionObserver' in window)) { load(); return; }
-  var watch = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting) { load(); watch.disconnect(); }
-  }, { rootMargin: '200px 0px' });
-  watch.observe(frame);
+  var facade = document.querySelector('.h-map-facade[data-src]');
+  if (!facade) return;
+  var btn = facade.querySelector('[data-hmap-load]');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var frame = document.createElement('iframe');
+    frame.src = facade.getAttribute('data-src');
+    frame.title = 'Map showing Fine Tune Golf at 130 Reimer Rd, Wadsworth, Ohio';
+    frame.referrerPolicy = 'no-referrer-when-downgrade';
+    frame.width = '600';
+    frame.height = '360';
+    facade.replaceWith(frame);
+    frame.focus();
+  });
 })();
