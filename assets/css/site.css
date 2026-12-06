@@ -1911,3 +1911,15 @@ a.btn[href$="custom-fitting#booking"]:hover,a.btn-gold[href="#booking"]:hover{ba
 #booking-form .checkbox-row{align-items:center}
 #booking-form .checkbox-row input{width:24px;height:24px;margin:0;flex:none}
 #booking-form .checkbox-row label{font-weight:600;font-size:.95rem}
+
+/* Home map: shows a button until the visitor asks for the Google map (nothing loads from Google before that) */
+.h-map-facade{display:grid;place-content:center;justify-items:center;gap:12px;height:100%;padding:24px;text-align:center}
+.h-map-facade .map-note{color:var(--on-green-2);font-size:.85rem}
+
+/* Footer: contact and policy links in one row */
+.footer-legal{display:flex;flex-wrap:wrap;gap:0 20px}
+/* Policy pages: one long article with many sections, spaced like the journal pages. */
+.article-legal{padding-top:0;border-top:0}
+.article-legal h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:44px 0 12px}
+.article-legal h2:first-child{margin-top:0}
+.article-legal ol+p,.article-legal ul+p{margin-top:18px}
