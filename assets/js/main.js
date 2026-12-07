@@ -584,7 +584,7 @@
     data.labReport = labReportToSend();
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
+    submitBtn.textContent = 'Sending\u2026';
 
     if (CONFIG.web3formsKey) {
       var payload = {
