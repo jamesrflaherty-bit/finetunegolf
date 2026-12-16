@@ -1743,6 +1743,7 @@ a.btn[href$="custom-fitting#booking"]:hover,a.btn-gold[href="#booking"]:hover{ba
 .pkg-list li::before{content:"";position:absolute;left:2px;top:1.05em;width:8px;height:2px;background:var(--green-800)}
 /* Compact rows: the number large, its unit small */
 .menu-rows li{padding:14px 0}
+@media (min-width:901px){.menu-rows.two-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px)}}
 .board-list.menu-rows .amt:not(.amt-text){font:600 .95rem/1.2 var(--font-body);color:var(--steel-700);white-space:nowrap}
 .board-list.menu-rows .amt b{font:400 clamp(1.8rem,2.6vw,2.3rem)/1 var(--font-stamp);font-variant-numeric:tabular-nums lining-nums;color:var(--champagne-ink)}
 /* Rows with two prices drop under their label when the column is narrow */
@@ -1848,10 +1849,12 @@ a.btn[href$="custom-fitting#booking"]:hover,a.btn-gold[href="#booking"]:hover{ba
   .h-card p{font-size:.98rem}
   .h-card .link-arrow{padding-top:10px}
 }
-/* Phones (up to 768px): slightly taller cards and a wider photo, so the crop is less tight (2026-12-03) */
-@media (max-width:768px){
-  .h-card img{width:clamp(112px,36%,136px)}
-  .h-card>div{padding:24px 18px}
+/* Phones and tablets: each photo is a 3:4 thumbnail inside the card, so the whole subject shows (2026-12-16) */
+.h-card picture{display:contents}
+@media (max-width:899px){
+  .h-card{padding:14px}
+  .h-card img{width:clamp(112px,36%,136px);aspect-ratio:3/4;align-self:flex-start;border-radius:3px}
+  .h-card>div{padding:2px 4px 2px 16px}
 }
 
 /* Reviews: complete quotes only, with the Google rating beside the heading */
