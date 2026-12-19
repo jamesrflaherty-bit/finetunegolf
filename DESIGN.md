@@ -70,7 +70,7 @@ Reading lines stay 45 to 70 characters (`max-width: 60ch` on paragraphs).
 
 - **Book button** (`.btn` + booking link): champagne fill, green-950 text, 52px tall (48px minimum tap target), 2px radius. Hover `--champagne-hover`; press scales to .97; focus ring 2px green-700 on light, champagne on dark.
 - **Secondary button** (`.btn-outline`, `.btn-outline-light`): 1.5px border, transparent fill. Used for Call / Text / Directions.
-- **Quiet link** (`.link-arrow`): bold green text with an arrow; the underline grows on hover.
+- **Quiet link** (`.link-arrow`): bold green text with a fixed arrow; an underline shows on hover, with no animation.
 - **Inputs**: 48px tall, 1px `--steel-300` border, 2px radius, a visible label above, the error message below in `--danger`.
 - **Card** (`.svc`): white, 1px border, 4:3 photo on top, H3, one sentence, one quiet link.
 - **Quote** (`.h-quote`): serif text, a full review only, never trimmed; name and job in small meta text.
