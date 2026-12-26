@@ -1963,10 +1963,10 @@ a.btn[href$="custom-fitting#booking"],a.btn-gold[href="#booking"],.h-form button
 .service-index a{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 @media (max-width:760px){.service-index a{grid-template-columns:minmax(0,1fr)}}
 
-/* 3. Home, first screen: the photo meets the green on a clean line and is cropped in on the three men */
+/* 3. Home, first screen: the photo meets the green on a clean line and shows the three men head to toe */
 .h-hero-photo{overflow:hidden}
 .h-hero-photo::before{content:none}
-.h-hero-photo img{inset:-3% auto auto 0;height:126%;object-position:48% 0}
+.h-hero-photo img{object-position:50% 50%}
 .h-hero-copy{gap:0}
 .h-hero h1{order:-1;font-size:clamp(2.3rem,3.7vw,3.65rem);line-height:1.08;max-width:17ch}
 .h-eyebrow{margin-top:18px;font:400 clamp(1.2rem,1.55vw,1.42rem)/1.35 var(--font-stamp);letter-spacing:-.008em;text-transform:none;color:var(--champagne)}
@@ -2037,7 +2037,7 @@ a.btn[href$="custom-fitting#booking"],a.btn-gold[href="#booking"],.h-form button
   .h-about .h-creds{grid-column:2;grid-row:1 / span 3;width:100%;margin-top:8px}
 }
 
-/* 7. Home, visit: the map waits as one slim row at the foot of the column */
+/* 7. Home, visit: the address stays in view beside the form, the map waits as one slim row */
 .h-visit-info{display:flex;flex-direction:column}
 .h-address{margin-top:20px}
 .h-visit-actions .link-arrow{margin-left:12px}
@@ -2049,10 +2049,10 @@ a.btn[href$="custom-fitting#booking"],a.btn-gold[href="#booking"],.h-form button
 .h-form h3{font-size:clamp(1.5rem,2vw,1.8rem)}
 .h-form-note{font-size:1rem}
 @media (min-width:900px){
-  .h-visit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:stretch}
-  .h-map{margin-top:auto;padding-top:36px}
+  .h-visit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+  .h-visit-info{position:sticky;top:112px}
+  .h-visit-info .h-address{font-size:clamp(1.6rem,2.6vw,2.2rem)}
 }
-@media (min-width:900px){.h-visit-info .h-address{font-size:clamp(1.6rem,2.6vw,2.2rem)}.h-visit-info .h-hours{margin-top:auto;padding-top:48px}.h-map{margin-top:28px;padding-top:0}}
 @media (max-width:899px){
   .h-visit-actions .btn:first-child{flex:1 1 100%}
   .h-visit-actions .btn:nth-child(2){flex:0 1 calc(50% - 6px)}
@@ -2145,6 +2145,8 @@ a.btn[href$="custom-fitting#booking"],a.btn-gold[href="#booking"],.h-form button
 /* Lists, tables and forms open on the same hairline */
 .board-list,.price-card,.menu-package,.lie-gauge,.form-step,.nav-tools ul,.article:not(.article-legal),.quick-defs,.glossary dl,dl.glossary,.choice-list,.flight,.readout-grid,.jnl-steps,.jnl-links,.jnl-rows,.jnl-feature{border-top-width:1px;border-top-color:var(--steel-500)}
 .table-wrap{background:none;border:0;padding:0;margin-top:0}
+h2+.table-wrap{margin-top:28px}
+.table-wrap :is(th,td):first-child{padding-left:0}
 .map-card svg{display:none}
 .grid+.spec-card{margin-top:clamp(40px,5vw,64px)}
 .card .step-num,.repair-steps li::before{font:400 2.3rem/1 var(--font-stamp);font-variant-numeric:lining-nums;color:var(--champagne-ink)}
@@ -2156,7 +2158,9 @@ a.btn[href$="custom-fitting#booking"],a.btn-gold[href="#booking"],.h-form button
 .apart b{font-size:1.35rem}
 .split p+.btn{margin-top:26px}
 .page-hero h1{font-size:clamp(2.5rem,4.3vw,3.9rem);line-height:1.07}
-.page-hero h1:has(>span){text-wrap:wrap}
+/* About: three even lines, "golf club fitting shop" stays whole */
+.page-hero h1:has(>span){max-width:9.33em;text-wrap:wrap}
+@media (max-width:480px){.page-hero h1:has(>span){font-size:calc((100vw - 2*var(--gutter))/9.4)}}
 .page-hero-photo.square{aspect-ratio:1/1}
 /* The craft photo's label is a plain caption in the corner */
 .photo-call{left:0;top:auto;bottom:0;width:auto;max-width:78%;padding:14px 20px 0 0;background:var(--paper);border:0;border-radius:0;font-size:1rem}
@@ -2238,7 +2242,6 @@ a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
 .section-head+.btn-row{margin-top:28px}
 .section-head+p{margin-top:14px}
 @media (min-width:1141px){.spec-call,.spec-call small{font-size:.92rem}}
-@media (min-width:900px) and (max-width:1200px){.h-hero-photo img{inset:0;height:100%}}
 .h-visit-actions{column-gap:14px}
 .h-visit-actions .link-arrow{margin-left:0}
 @media (min-width:900px){.h-visit-actions .link-arrow{margin-left:6px}}
@@ -2246,7 +2249,7 @@ a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
 .checkbox-row label{text-wrap:pretty}
 .map-card{min-height:0;background:none}
 .map-facade{padding:0}
-.lab-glance .titleblock-grid{padding:14px 0}
+.lab-glance .titleblock-grid{padding-top:14px;padding-bottom:14px}
 @media (max-width:640px){.titleblock.lab-glance .cell,.titleblock.lab-glance .cell:last-child{padding:10px 0}}
 @media (min-width:700px) and (max-width:900px){.footer-grid.footer-lean{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .section>.container>.article:first-child{border-top:0;padding-top:0}
@@ -2259,3 +2262,28 @@ a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
 .js .is-drawn .spec-call{animation:none}
 .js .page-hero-copy>*,.js .page-hero .container>*{animation:none}
 .article>h2,.article header h2{font-size:clamp(1.95rem,3vw,2.6rem);line-height:1.12}
+
+/* Second look (2026-12-26) */
+.section-head+p.reveal:has(>.link-arrow){margin-top:4px}
+.section-head:has(+p.reveal>.link-arrow){margin-bottom:0}
+@media (min-width:900px){
+  .h-visit-info .h-address{margin-top:28px}
+  .h-visit .h-hours{margin-top:18px}
+  .h-visit-actions{margin-top:30px}
+  .h-visit .h-map{margin-top:44px}
+}
+@media (max-width:640px){
+  /* A path that wraps keeps its slash at the end of the line */
+  .breadcrumb ol{gap:0 8px}
+  .breadcrumb li+li::before{content:none}
+  .breadcrumb li:not(:last-child)::after{content:"/";margin-left:8px;color:var(--steel-500)}
+}
+@media (max-width:899px){
+  .jnl-sheet td::before{font-size:1rem}
+  .jnl-sheet tr{border-top:1px solid var(--steel-500)}
+}
+@media (max-width:480px){.page-hero:not(.has-photo) h1{font-size:calc((100vw - 2*var(--gutter))/10.6)}}
+body.lab-showing-results .lab-hero{padding-bottom:28px}
+.lab-group h3{border-bottom:1px solid var(--steel-500)}
+.lab-actions,.lab-notice{border-top:1px solid var(--steel-500)}
+@media (max-width:899px){.readout-cap,.readout-cell dt,.readout-src,.lab-results dt,.flight-note,.lab-share-note{font-size:1rem}}

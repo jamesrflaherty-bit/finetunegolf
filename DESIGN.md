@@ -91,6 +91,7 @@ Reading lines stay 45 to 70 characters (`max-width: 60ch` on paragraphs).
 ## Imagery
 
 - Real photos only: the team on the green, the bench, the Steelclub machine, the outdoor green. No stock, no illustrations.
+- The home photo shows all three men head to toe on wide screens; never crop off feet or putters there. Phones and tablets come in closer.
 - WebP, with `srcset` and `sizes`; the hero photo `fetchpriority="high"`, everything else `loading="lazy"`; always `width` and `height`.
 - Video: a poster image in the HTML (never added by script alone), a text fallback link, `preload="none"`.
 - The putting green photo was taken at a tilt; `fitting-green-wide-*` and `fitting-green-square-*` are the same photo turned level and cropped. Use those.
