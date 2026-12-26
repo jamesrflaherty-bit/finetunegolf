@@ -1221,7 +1221,7 @@
   /* ---------------- Services (verbatim prices) ---------------- */
   var services = {
     fitting: { name: 'Custom club fitting', price: 'By appointment', href: 'contact.html?service=custom-fitting#booking' },
-    loftlie: { name: 'Loft & lie adjustment', price: '$6 per club', href: 'contact.html?service=loft-lie#booking' },
+    loftlie: { name: 'Loft & lie adjustment', price: '$7 per club', href: 'contact.html?service=loft-lie#booking' },
     calib: { name: 'Full iron set calibration', price: '$40 up to 8 clubs', note: 'With a written before-and-after spec sheet. Additional irons or wedges $5 each.', href: 'contact.html?service=loft-lie#booking' },
     regrip: { name: 'Regripping', price: '$5 per club + grip', href: 'contact.html?service=regrip#booking' },
     freq: { name: 'Shaft frequency analysis', price: 'Ask', href: 'contact.html?service=frequency-inspection#booking' },
