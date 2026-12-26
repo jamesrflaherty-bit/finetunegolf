@@ -1934,3 +1934,328 @@ a.btn[href$="custom-fitting#booking"]:hover,a.btn-gold[href="#booking"]:hover{ba
 .article-legal h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:44px 0 12px}
 .article-legal h2:first-child{margin-top:0}
 .article-legal ol+p,.article-legal ul+p{margin-top:18px}
+
+/* ======================================================================
+   Premium polish (2026-12-26). The last layer: same green, champagne,
+   Source Serif and Libre Franklin, set more quietly. Photos get clean
+   edges, words come out of their boxes, one link style, one paper tone,
+   one section rhythm, and nothing under 16px on phones. See DESIGN.md.
+   ====================================================================== */
+:root{
+  --sheet:var(--paper);
+  --section:clamp(64px,7.4vw,108px);
+  --section-tight:clamp(64px,7.4vw,108px);
+  --hair-soft:#dcdcd2;           /* hairlines on paper */
+  --hair-dark:rgba(238,243,239,.2); /* hairlines on dark green */
+}
+h2{font-size:clamp(1.95rem,3.3vw,2.9rem);line-height:1.1}
+h1{text-wrap:balance}
+
+/* 1. Buttons: the champagne button needs no brown edge */
+a.btn[href$="custom-fitting#booking"],a.btn-gold[href="#booking"],.h-form button[type="submit"]{border-color:transparent}
+
+/* 2. Links: one quiet underline that darkens on hover, no arrows */
+.link-arrow::after,.service-index a::after{content:none}
+.link-arrow{font-weight:600;color:var(--green-800);background:none;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(20,64,43,.4);text-underline-offset:.36em;padding:10px 0;transition:text-decoration-color .18s ease,color .18s ease}
+.link-arrow:hover,.jnl-feature:hover .link-arrow{background:none;color:var(--green-950);text-decoration-color:currentColor}
+:is(.section-dark,.h-visit,.panel-dark) .link-arrow{color:var(--white);text-decoration-color:rgba(255,255,255,.5)}
+:is(.section-dark,.h-visit,.panel-dark) .link-arrow:hover{color:var(--white);text-decoration-color:currentColor}
+.service-index a{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+@media (max-width:760px){.service-index a{grid-template-columns:minmax(0,1fr)}}
+
+/* 3. Home, first screen: the photo meets the green on a clean line and is cropped in on the three men */
+.h-hero-photo{overflow:hidden}
+.h-hero-photo::before{content:none}
+.h-hero-photo img{inset:-3% auto auto 0;height:126%;object-position:48% 0}
+.h-hero-copy{gap:0}
+.h-hero h1{order:-1;font-size:clamp(2.3rem,3.7vw,3.65rem);line-height:1.08;max-width:17ch}
+.h-eyebrow{margin-top:18px;font:400 clamp(1.2rem,1.55vw,1.42rem)/1.35 var(--font-stamp);letter-spacing:-.008em;text-transform:none;color:var(--champagne)}
+.h-actions{margin-top:30px}
+.h-proof{margin-top:30px;gap:2px 24px;font-size:1rem}
+.h-proof a{flex:1 0 100%;min-height:44px;gap:12px}
+.h-hero .h-proof+.h-actions{order:0}
+.h-hero .h-hours{margin-top:30px;padding-top:18px;font-size:1rem;border-top-color:var(--hair-dark);max-width:none}
+.h-alt a{text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.5)}
+.h-alt a:hover{color:var(--white);text-decoration-color:currentColor}
+
+/* 4. Home, services: photos and words, no boxes */
+.h-cards{gap:clamp(40px,4.6vw,64px) clamp(28px,3vw,40px)}
+.h-card,.h-card-lead{padding:0;background:none;border:0;border-radius:0;overflow:visible}
+.h-card img{border-radius:var(--radius)}
+.h-card>div{padding:20px 0 0}
+.h-card h3{font-size:clamp(1.45rem,1.9vw,1.75rem);margin-bottom:8px}
+.h-card p{max-width:46ch}
+.h-card .link-arrow{padding-top:10px;margin-top:8px}
+@media (min-width:900px){
+  .h-card-lead{grid-template-columns:minmax(0,7fr) minmax(0,4.4fr);gap:clamp(36px,5vw,72px);align-items:center}
+  .h-card-lead img{height:auto;aspect-ratio:3/2}
+  .h-card:not(.h-card-lead) img{aspect-ratio:3/2}
+  .h-card-lead>div{padding:0}
+  .h-card-lead h3{font-size:clamp(1.9rem,2.7vw,2.5rem);margin-bottom:14px}
+  .h-card-lead .link-arrow{margin-top:18px}
+}
+@media (max-width:899px){
+  .h-cards{gap:44px;margin-top:26px}
+  .h-card{flex-direction:column}
+  .h-card img{width:100%;aspect-ratio:3/2;object-position:50% 50%}
+  .h-card>div{padding:16px 0 0}
+  .h-card p{font-size:1.0625rem}
+}
+@media (min-width:600px) and (max-width:899px){
+  .h-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px}
+  .h-card-lead{grid-column:1 / -1}
+}
+
+/* 5. Home, reviews: one large, two beside it, every word kept */
+.h-head{border-bottom:1px solid var(--steel-300);padding-bottom:18px}
+.h-rating-more{font-weight:600;text-decoration-thickness:1px;text-decoration-color:rgba(20,64,43,.4)}
+.h-rating:hover .h-rating-more{text-decoration-color:currentColor}
+.h-quote figcaption{font-size:1rem;margin-top:16px}
+.h-video small{display:inline-block;width:100%;font-size:.95rem}
+@media (min-width:900px){
+  .h-quotes{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;gap:0 clamp(48px,7vw,104px)}
+  .h-quote:first-child{grid-row:1 / span 2}
+  .h-quote:first-child p{font-size:clamp(1.55rem,2.25vw,2.05rem);line-height:1.36;letter-spacing:-.012em;max-width:26em;text-wrap:pretty}
+  .h-quote:not(:first-child) p{font-size:1.16rem;line-height:1.5}
+  .h-quote:last-child{margin-top:32px;padding-top:32px;border-top:1px solid var(--steel-300)}
+}
+@media (max-width:899px){
+  .h-quotes{gap:0}
+  .h-quote+.h-quote{margin-top:28px;padding-top:28px;border-top:1px solid var(--steel-300)}
+  .h-quote:first-child p{font-size:1.32rem;line-height:1.4}
+}
+
+/* 6. Home, about: the three credentials stand as a ruled list beside the story */
+.h-creds{display:block;margin-top:28px;color:var(--ink-2)}
+.h-creds li{padding:15px 0;border-top:1px solid var(--hair-soft)}
+.h-creds li:last-child{border-bottom:1px solid var(--hair-soft)}
+.h-creds b{font-size:1.35rem;margin-right:.18em}
+.h-about .link-arrow{margin-top:18px}
+@media (min-width:900px){
+  .h-about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(48px,7vw,104px);justify-items:start}
+  .h-about>*{grid-column:1}
+  .h-about .h-creds{grid-column:2;grid-row:1 / span 3;width:100%;margin-top:8px}
+}
+
+/* 7. Home, visit: the map waits as one slim row at the foot of the column */
+.h-visit-info{display:flex;flex-direction:column}
+.h-address{margin-top:20px}
+.h-visit-actions .link-arrow{margin-left:12px}
+.h-map{margin-top:36px;aspect-ratio:auto;background:none;border-radius:var(--radius)}
+.h-map-facade{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px 18px;height:auto;padding:20px 0 0;border-top:1px solid var(--hair-dark);text-align:left}
+.h-map-facade .map-note{font-size:1rem;max-width:none}
+.h-map iframe{height:auto;aspect-ratio:5/3}
+.h-form{border-radius:var(--radius);padding:clamp(22px,3vw,40px)}
+.h-form h3{font-size:clamp(1.5rem,2vw,1.8rem)}
+.h-form-note{font-size:1rem}
+@media (min-width:900px){
+  .h-visit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:stretch}
+  .h-map{margin-top:auto;padding-top:36px}
+}
+@media (min-width:900px){.h-visit-info .h-address{font-size:clamp(1.6rem,2.6vw,2.2rem)}.h-visit-info .h-hours{margin-top:auto;padding-top:48px}.h-map{margin-top:28px;padding-top:0}}
+@media (max-width:899px){
+  .h-visit-actions .btn:first-child{flex:1 1 100%}
+  .h-visit-actions .btn:nth-child(2){flex:0 1 calc(50% - 6px)}
+  .h-visit-actions .link-arrow{margin:0 0 0 12px}
+}
+.h-form-note{max-width:none}
+
+/* 8. Footer and phone menu */
+.site-footer{background:var(--green-950);color:var(--on-green-2);border-top:0;padding-top:clamp(56px,6vw,88px)}
+.site-footer .footer-label{color:var(--white);font-size:1.3rem}
+.site-footer a{color:var(--on-green);text-decoration:none;text-underline-offset:.3em}
+.site-footer a:hover{color:var(--white);text-decoration:underline}
+.site-footer li:not(:has(>a:only-child)) a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(238,243,239,.35)}
+.site-footer :focus-visible{outline-color:var(--champagne)}
+.footer-bottom{border-top-color:var(--hair-dark);font-size:.94rem}
+.h-visit+.site-footer,main:has(>.h-visit:last-child)+dialog+.site-footer{border-top:1px solid var(--hair-dark)}
+@media (max-width:1140px){
+  .nav-toggle{border-color:transparent;margin-right:-12px}
+  .primary-nav{padding-top:10px;box-shadow:none}
+  .primary-nav>ul>li{border-bottom-color:var(--steel-200)}
+  .primary-nav>ul>li>a{min-height:58px;font-size:1.5rem}
+  .primary-nav>ul>li>a[aria-current="page"]{margin:0;padding-left:0;padding-right:0;background:none;color:var(--green-800);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.36em}
+  .primary-nav a[aria-current="page"]::after{content:none}
+  .nav-actions{margin-top:22px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .nav-phone,.nav-actions .nav-cta{min-height:52px}
+  .nav-phone{border-width:1px;font-weight:600}
+}
+@media (max-width:1140px) and (max-height:620px){.primary-nav>ul>li>a{min-height:50px;font-size:1.35rem}.nav-actions{margin-top:14px}}
+
+/* 9. Inner pages: one paper tone and an even rhythm */
+.page-hero,.section-alt,.section-tint,.lab-hero,.lab-band{background:var(--paper)}
+.page-hero{border-bottom:0}
+.lab-band{border-color:transparent}
+.titleblock{border-top:0;border-bottom:1px solid var(--steel-200)}
+.titleblock-grid{min-height:0;align-items:start}
+.titleblock .cell,.titleblock .cell:last-child{justify-content:flex-start;border:0;padding:28px 24px 30px 0;margin-right:0}
+.titleblock .cell:not(.price) b{margin-top:6px}
+@media (min-width:641px){.titleblock .cell.price~.cell:not(.price) b{margin-top:11px}}
+.titleblock .cell span{font-size:.94rem}
+.section{padding:var(--section) 0}
+/* Two sections of the same colour in a row share one gap */
+.section:not(.section-alt):not(.section-tint):not(.section-dark)+.section:not(.section-alt):not(.section-tint):not(.section-dark):not(.lab-section),
+:is(.section-alt,.section-tint)+:is(.section-alt,.section-tint){padding-top:0}
+.section-head,.section-head.center{display:block;margin-bottom:clamp(32px,3.6vw,52px)}
+.section-head>h2{max-width:30ch}
+.section-head>p{max-width:62ch;margin-top:18px}
+.section-head>p+p{margin-top:12px}
+.section-head>a,.section-head>.google-rating{margin-top:14px}
+/* Ruled lists open with a hairline, not a heavy bar */
+.cred-rows,.faq,.repair-list,.service-index,.bio,.card,.tile{border-top:1px solid var(--steel-300)}
+.repair-list,.cred-rows,.faq{border-top-color:var(--steel-500)}
+.section-alt :is(.cred-rows,.faq,.repair-list,.card,.ruled-panel){border-color:#c9cac0}
+.section-alt :is(.cred-rows li,.faq details,.repair-list li){border-bottom-color:var(--hair-soft)}
+.faq summary{font-weight:600}
+.faq summary::after{background:linear-gradient(var(--green-800),var(--green-800)) center/100% 1.5px no-repeat,linear-gradient(var(--green-800),var(--green-800)) center/1.5px 100% no-repeat}
+/* Panels stand on their own rule instead of in a box */
+.ruled-panel,.info-card{background:none;border:0;border-top:1px solid var(--steel-500);padding:26px 0 0}
+/* Steps: the number is set in the serif, like the prices */
+.timeline::before{content:none}
+.timeline li{padding:28px 0 clamp(36px,4vw,52px) 72px;border-top:1px solid var(--steel-300)}
+.timeline li::before{top:26px;width:auto;height:auto;display:block;background:none;color:var(--champagne-ink);font-size:2.3rem;font-variant-numeric:lining-nums}
+.timeline h3{font-size:clamp(1.6rem,2.1vw,2rem)}
+.why dt{font-size:.94rem;font-weight:600}
+.why dd{font-weight:500}
+.why div{border-bottom:0;padding-bottom:0}
+.step-no{width:auto;height:auto;margin-right:.55em;background:none;color:var(--champagne-ink);font-size:1em;font-variant-numeric:lining-nums}
+/* Package details: plain lines, the price does the talking */
+.pkg-list li{padding-left:0}
+.pkg-list li::before{content:none}
+/* Drop-off: one calm green block, no inner cells */
+.dropoff-box{margin-top:clamp(44px,5vw,64px);padding:clamp(10px,1.4vw,18px) clamp(4px,1vw,14px)}
+.dropoff-box>div{border-right:0;border-bottom:0}
+.dropoff-box p{font-size:1rem}
+.dropoff-box span{font-size:.94rem}
+/* The loft and lie photo is always there: no waiting for a reveal */
+.js .mill img,.js .mill.is-milled img{clip-path:none;transition:transform .7s var(--ease-out)}
+.sheet-feature.solo{max-width:calc(var(--wrap) + var(--gutter)*2)}
+/* Closing invitation */
+.cta-band{background:var(--paper);border-top:0;padding:clamp(64px,7.4vw,108px) 0}
+.cta-band h2{max-width:22ch}
+:is(.section-alt,.section-tint)+.cta-band,article:has(>.section-alt:last-child)+.cta-band{background:var(--white)}
+
+/* Questions sit beside their heading on wide screens */
+@media (min-width:1000px){
+  .container:has(>.section-head+.faq){display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);gap:0 clamp(40px,5vw,80px);align-items:start}
+  .container:has(>.section-head+.faq)>*{grid-column:2}
+  .container:has(>.section-head+.faq)>.section-head{grid-column:1;margin:0}
+  .container:has(>.section-head+.faq)>.faq{max-width:none}
+}
+/* Lists, tables and forms open on the same hairline */
+.board-list,.price-card,.menu-package,.lie-gauge,.form-step,.nav-tools ul,.article:not(.article-legal),.quick-defs,.glossary dl,dl.glossary,.choice-list,.flight,.readout-grid,.jnl-steps,.jnl-links,.jnl-rows,.jnl-feature{border-top-width:1px;border-top-color:var(--steel-500)}
+.table-wrap{background:none;border:0;padding:0;margin-top:0}
+.map-card svg{display:none}
+.grid+.spec-card{margin-top:clamp(40px,5vw,64px)}
+.card .step-num,.repair-steps li::before{font:400 2.3rem/1 var(--font-stamp);font-variant-numeric:lining-nums;color:var(--champagne-ink)}
+.card .step-num{display:block;margin-bottom:14px;font-size:1.6rem}
+.section-head+.strip{margin-top:0}
+.repair-steps li{align-content:start}
+.apart{margin-top:clamp(40px,5vw,64px);padding-top:0}
+.apart h3{margin-bottom:24px;font-size:clamp(1.5rem,2vw,1.8rem)}
+.apart b{font-size:1.35rem}
+.split p+.btn{margin-top:26px}
+.page-hero h1{font-size:clamp(2.5rem,4.3vw,3.9rem);line-height:1.07}
+.page-hero h1:has(>span){text-wrap:wrap}
+.page-hero-photo.square{aspect-ratio:1/1}
+/* The craft photo's label is a plain caption in the corner */
+.photo-call{left:0;top:auto;bottom:0;width:auto;max-width:78%;padding:14px 20px 0 0;background:var(--paper);border:0;border-radius:0;font-size:1rem}
+.photo-call::before,.photo-call::after{content:none}
+.photo-call b{font-size:1.25rem}
+.photo-call small{font-size:1rem}
+.bio:first-child .bio-play img{object-position:50% 85%}
+/* Contact: address, hours, phone and email as a ruled list */
+.info-card .info-list{gap:0;margin-top:24px}
+.info-card .info-list li{display:block;padding:16px 0;border-top:1px solid var(--steel-300)}
+.info-card .info-list .icon{display:none}
+.info-card .info-list strong{display:block;margin-bottom:2px;font-weight:400;color:var(--steel-700)}
+.info-card .info-list a+a{margin-left:16px}
+.info-card .card-note{margin-top:0;padding-top:20px;border-top:1px solid var(--steel-300)}
+/* Footer details */
+.footer-mark img{box-shadow:0 0 0 1px var(--hair-dark)}
+.footer-bottom{position:relative;border-top:0}
+.footer-bottom::before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--gutter);height:1px;background:var(--hair-dark)}
+
+/* 10. Phones: nothing smaller than 16px */
+@media (max-width:899px){
+  .breadcrumb ol,.titleblock .cell span,.hero-note,.why dt,.lg-range-label,.lg-presets button,.lg-note,.menu-note,.board-note,
+  .board-list small,.repair-list .amt small,.board-list.menu-rows .amt:not(.amt-text),.dropoff-box p,.dropoff-box span,.area-route,.article-meta,.map-note,
+  .btn-sm,.spec-readout dt,.spec-call,.spec-call small,thead th,.jnl-kicker,.jnl-tool,.record figcaption,figcaption,.jnl-links span,
+  .lab-progress,.lab-count,.h-video small,.h-form label,.field label,#booking-form .checkbox-row label,.fineprint,.footer-bottom,.photo-ig,.form-status,.field-error{font-size:1rem}
+}
+
+/* 11. Movement: a slow lean on photos under the mouse, nothing on arrival */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .h-card img,.h-card picture{transition:opacity .3s ease}
+  .h-card:has(.link-arrow:hover) img{opacity:.92}
+}
+/* Phones: the facts strip reads as a short ledger, label then value */
+@media (max-width:640px){
+  .titleblock:not(.lab-glance) .titleblock-grid{display:block;padding-top:8px;padding-bottom:8px}
+  .titleblock:not(.lab-glance) .cell,.titleblock:not(.lab-glance) .cell:last-child{display:grid;grid-template-columns:minmax(0,4.3fr) minmax(0,6.7fr);gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--steel-200)}
+  .titleblock:not(.lab-glance) .cell:last-child{border-bottom:0}
+  .titleblock .cell b,.titleblock .cell:not(.price) b{margin-top:0}
+  .titleblock .cell.price b{font-size:1.6rem}
+  .dropoff-box{padding:14px 0}
+  .dropoff-box>div{padding:12px 24px}
+  .photo-call{padding:12px 16px 0 0}
+}
+/* Phones: come in closer on the three men */
+@media (max-width:899px){
+  .h-hero-photo{aspect-ratio:16/9}
+  .h-hero-photo img{inset:-6% auto auto 0;height:158%;object-position:48% 0}
+  .h-hero-copy{padding-top:24px}
+  .h-eyebrow{margin-top:12px}
+  .h-proof{margin-top:16px;gap:0 20px}
+  .h-actions{margin-top:20px;gap:8px 22px}
+  .h-hero .h-hours{margin-top:18px}
+}
+/* Tablets get a taller crop: the photo is wide enough to carry it */
+@media (min-width:600px) and (max-width:899px){.h-hero-photo{aspect-ratio:2/1}.h-hero-photo img{inset:-3% auto auto 0;height:150%}}
+/* Phones: the workshop photo's caption, and the club drawing's labels, sit under the picture */
+@media (max-width:640px){
+  .page-hero-photo.has-call{display:flex;flex-direction:column-reverse;aspect-ratio:auto;background:none;overflow:visible}
+  .page-hero-photo.has-call img{height:auto;aspect-ratio:1/1;border-radius:var(--radius)}
+  .photo-call{position:static;max-width:none;padding:12px 0 0}
+}
+@media (max-width:640px){
+  .bench-intro .drawing{width:100%;margin:0;aspect-ratio:auto}
+  .drawing>img{width:64%;height:auto;margin-bottom:36px}
+  .callouts{display:none}
+  .spec-call,.spec-call.t1{position:static;width:auto;padding:14px 0;border-top:1px solid var(--steel-300)}
+  .spec-call b{font-size:1.2rem}
+}
+.spec-card{border-color:var(--steel-200)}
+.spec-readout{border-top:1px solid var(--steel-500)}
+.spec-readout div{border-right:0}
+.spec-readout dt{font-size:.94rem}
+/* Small fixes: phone numbers stay on one line, guide pages get a wider heading, a lone link sits close to its paragraph */
+a[href^="tel:"],a[href^="sms:"]{white-space:nowrap}
+.page-hero:not(.has-photo) h1{max-width:20ch}
+.toc{margin-bottom:36px}
+.section-head:has(+.link-arrow),.section-head:has(+.btn-row),.section-head:has(+p){margin-bottom:0}
+.section-head+.link-arrow{margin-top:14px}
+.section-head+.btn-row{margin-top:28px}
+.section-head+p{margin-top:14px}
+@media (min-width:1141px){.spec-call,.spec-call small{font-size:.92rem}}
+@media (min-width:900px) and (max-width:1200px){.h-hero-photo img{inset:0;height:100%}}
+.h-visit-actions{column-gap:14px}
+.h-visit-actions .link-arrow{margin-left:0}
+@media (min-width:900px){.h-visit-actions .link-arrow{margin-left:6px}}
+@media (min-width:900px) and (max-width:1200px){.h-visit-actions .link-arrow{margin-left:0}}
+.checkbox-row label{text-wrap:pretty}
+.map-card{min-height:0;background:none}
+.map-facade{padding:0}
+.lab-glance .titleblock-grid{padding:14px 0}
+@media (max-width:640px){.titleblock.lab-glance .cell,.titleblock.lab-glance .cell:last-child{padding:10px 0}}
+@media (min-width:700px) and (max-width:900px){.footer-grid.footer-lean{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.section>.container>.article:first-child{border-top:0;padding-top:0}
+@media (max-width:899px){
+  .h-video,.lab-progress li.is-current,.board-list .name small,.jnl-steps .jnl-tool,.jnl-record figcaption,.spec-card .spec-readout dt{font-size:1rem}
+}
+/* Pictures and labels are there from the start; only the drawing's thin lines still draw themselves once */
+.js .page-hero-photo img{animation:none}
+.js [data-draw]:not(.is-drawn)>img,.js [data-draw]:not(.is-drawn) .spec-call{opacity:1}
+.js .is-drawn .spec-call{animation:none}
+.js .page-hero-copy>*,.js .page-hero .container>*{animation:none}
+.article>h2,.article header h2{font-size:clamp(1.95rem,3vw,2.6rem);line-height:1.12}
