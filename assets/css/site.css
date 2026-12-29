@@ -2287,3 +2287,19 @@ body.lab-showing-results .lab-hero{padding-bottom:28px}
 .lab-group h3{border-bottom:1px solid var(--steel-500)}
 .lab-actions,.lab-notice{border-top:1px solid var(--steel-500)}
 @media (max-width:899px){.readout-cap,.readout-cell dt,.readout-src,.lab-results dt,.flight-note,.lab-share-note{font-size:1rem}}
+
+/* Phones: Repair and Fitting without the repeats. Everything hidden here is said elsewhere on the same page. */
+@media (max-width:640px){
+  #services .dropoff-box,#quote,#who .apart,.timeline .why>div:first-child,.timeline-side .green-tall,#how .section-head p,.pkg-list li:first-child{display:none}
+  .repair-steps li,.repair-steps li:last-child{grid-template-columns:2.4rem minmax(0,1fr);gap:0 12px;padding:14px 0}
+  .repair-steps{gap:0;margin-top:20px}
+  .pkg-list li{padding-top:3px;padding-bottom:3px}
+  .repair-list li{gap:0 20px;padding:20px 0}
+  .repair-list li>div{display:contents}
+  .repair-list h3{grid-area:1/1;margin:0;align-self:center}
+  .repair-list .amt{grid-area:1/2}
+  .repair-list li p,.repair-list li .link-arrow{grid-column:1/-1}
+  .repair-list li p{margin-top:8px}
+  .repair-list li .link-arrow{justify-self:start;margin-top:8px}
+  .loft-feature figure img{aspect-ratio:1/1;object-position:50% 22%}
+}
