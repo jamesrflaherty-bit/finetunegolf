@@ -2303,3 +2303,9 @@ body.lab-showing-results .lab-hero{padding-bottom:28px}
   .repair-list li .link-arrow{justify-self:start;margin-top:8px}
   .loft-feature figure img{aspect-ratio:1/1;object-position:50% 22%}
 }
+
+/* Who's who in the group photo: only Jeff Sr. and James run the shop */
+.who-cap{margin-top:10px;font-size:1rem;color:var(--steel-700)}
+.start-photo{position:relative}
+.h-hero-photo .who-cap,.start-photo .who-cap{position:absolute;left:0;bottom:0;z-index:2;margin:0;padding:6px 14px;background:var(--green-900);color:#fff;font-size:.95rem;line-height:1.4}
+@media (min-width:600px){.start-photo .who-cap{left:var(--gutter)}}
